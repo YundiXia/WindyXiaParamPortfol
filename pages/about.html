@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>关于我 - 夏云荻</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@1.7.0"></script>
+  <style id="theme-vars">
+/* === Brand Design Tokens: Parametric Portfolio (Dark Tech) === */
+:root {
+  --color-bg-primary: #0a0a0f;
+  --color-bg-secondary: #111118;
+  --color-bg-tertiary: #1a1a24;
+  --color-bg-elevated: #222230;
+  --color-surface: #2a2a3a;
+  --color-surface-hover: #33334a;
+  --color-text-primary: #f0f0f5;
+  --color-text-secondary: #a0a0b8;
+  --color-text-tertiary: #6b6b85;
+  --color-text-inverse: #0a0a0f;
+  --color-accent: #00e5a0;
+  --color-accent-dim: #00b87f;
+  --color-accent-muted: rgba(0, 229, 160, 0.15);
+  --color-accent-glow: rgba(0, 229, 160, 0.3);
+  --color-line: #2a2a3a;
+  --color-line-subtle: #1e1e2a;
+  --state-success: #00e5a0;
+  --state-warning: #f5a623;
+  --state-error: #ff4757;
+  --state-info: #4fc3f7;
+  --font-display: 'Space Grotesk', 'Noto Sans SC', system-ui, sans-serif;
+  --font-body: 'Noto Sans SC', 'Space Grotesk', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+  --font-size-display-xl: clamp(2.5rem, 6vw, 4.5rem);
+  --font-size-display: clamp(2rem, 4vw, 3rem);
+  --font-size-title: clamp(1.5rem, 2.5vw, 2rem);
+  --font-size-subtitle: clamp(1.125rem, 1.5vw, 1.375rem);
+  --font-size-body: 1rem;
+  --font-size-body-sm: 0.875rem;
+  --font-size-caption: 0.75rem;
+  --line-height-tight: 1.15;
+  --line-height-normal: 1.6;
+  --line-height-relaxed: 1.8;
+  --font-weight-display: 700;
+  --font-weight-title: 600;
+  --font-weight-body: 400;
+  --font-weight-caption: 300;
+  --letter-spacing-tight: -0.03em;
+  --letter-spacing-normal: 0;
+  --letter-spacing-wide: 0.08em;
+  --letter-spacing-widest: 0.15em;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+  --space-4xl: 96px;
+  --space-5xl: 128px;
+  --radius-sm: 2px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+  --surface-bg-01: var(--color-bg-primary);
+  --surface-bg-02: var(--color-bg-secondary);
+  --surface-bg-03: var(--color-bg-tertiary);
+  --surface-text-01: var(--color-text-primary);
+  --surface-text-02: var(--color-text-secondary);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 300ms;
+  --duration-slow: 500ms;
+}
+  </style>
+  <style type="text/tailwindcss">
+@theme inline {
+  --color-background: #0a0a0f;
+  --color-foreground: #f0f0f5;
+  --color-primary: #00e5a0;
+  --color-secondary: #a0a0b8;
+  --color-muted: #6b6b85;
+  --color-card: #1a1a24;
+  --color-border: #2a2a3a;
+  --color-accent: #00e5a0;
+  --color-accent-muted: rgba(0, 229, 160, 0.15);
+  --color-accent-glow: rgba(0, 229, 160, 0.3);
+  --color-destructive: #ff4757;
+  --color-ring: #00e5a0;
+  --color-surface: #2a2a3a;
+  --color-surface-hover: #33334a;
+  --color-bg-secondary: #111118;
+  --color-bg-elevated: #222230;
+  --color-line-subtle: #1e1e2a;
+}
+@layer base {
+  body {
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    font-family: var(--font-body);
+    line-height: var(--line-height-normal);
+  }
+}
+  </style>
+</head>
+<body class="min-h-screen">
+<main>
+
+  <!-- Navigation -->
+  <nav class="fixed top-0 left-0 right-0 z-50 border-b" style="border-color: var(--color-line-subtle); background-color: var(--color-bg-primary);">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 flex items-center justify-between h-16">
+      <a href="index.html" class="font-display text-lg tracking-tight" style="color: var(--color-text-primary);">YUNDI XIA</a>
+      <div class="flex items-center gap-8">
+        <a href="index.html" data-dom-id="nav-home" class="text-sm font-body transition-colors duration-200 hover:opacity-80" style="color: var(--color-text-secondary);">首页</a>
+        <a href="works.html" data-dom-id="nav-works" class="text-sm font-body transition-colors duration-200 hover:opacity-80" style="color: var(--color-text-secondary);">作品</a>
+        <a href="about.html" data-dom-id="nav-about" class="text-sm font-body" style="color: var(--color-accent);">关于我</a>
+        <a href="contact.html" data-dom-id="nav-contact" class="text-sm font-body transition-colors duration-200 hover:opacity-80" style="color: var(--color-text-secondary);">联系</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Spacer for fixed nav -->
+  <div class="h-16"></div>
+
+  <!-- Bio Section -->
+  <section class="py-16 lg:py-24" style="background-color: var(--color-bg-primary);">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-start">
+        <!-- Left: Name & Title -->
+        <div>
+          <h1 class="font-display" style="font-size: var(--font-size-display-xl); color: var(--color-text-primary); line-height: var(--line-height-tight); text-wrap: balance; word-break: keep-all; overflow-wrap: break-word;">夏云荻</h1>
+          <p class="mt-4 font-caption text-sm" style="color: var(--color-accent); letter-spacing: var(--letter-spacing-widest);">参数化汽车设计师 / Parametric Designer</p>
+        </div>
+        <!-- Right: Bio Text -->
+        <div class="lg:pt-4">
+          <p class="font-body text-base lg:text-lg" style="color: var(--color-text-secondary); line-height: var(--line-height-relaxed);">建筑学专业出身，211 院校中国矿业大学毕业后进入世界 500 强车企，专注参数化设计与数字化建模。精通 Grasshopper 参数化建模，具备 C# 二次开发和 Python 编程能力，擅长复杂图案纹样的生成式设计与自动化匹配优化。从建筑到汽车，始终用参数化思维构建精确的设计表达。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Work Experience Timeline -->
+  <section class="py-16 lg:py-24" style="background-color: var(--color-bg-secondary);">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <h2 class="font-title text-2xl lg:text-3xl mb-16" style="color: var(--color-text-primary); border-bottom: 2px solid var(--color-accent); display: inline-block; padding-bottom: 8px;">工作经历</h2>
+
+      <div class="relative">
+        <!-- Vertical timeline line -->
+        <div class="absolute left-0 lg:left-8 top-0 bottom-0 w-px" style="background-color: var(--color-accent);"></div>
+
+        <!-- Company Block -->
+        <div class="relative pl-8 lg:pl-20 pb-16">
+          <!-- Timeline dot -->
+          <div class="absolute left-0 lg:left-8 -translate-x-1/2 w-3 h-3 rounded-full" style="background-color: var(--color-accent); box-shadow: 0 0 12px var(--color-accent-glow);"></div>
+
+          <div class="rounded-lg p-6 lg:p-8" style="background-color: var(--color-bg-tertiary);">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-6">
+              <h3 class="font-title text-xl lg:text-2xl" style="color: var(--color-text-primary);">比亚迪 · CAS 汽车数模师</h3>
+              <span class="font-mono text-sm whitespace-nowrap" style="color: var(--color-accent);">2025.08 - 至今</span>
+            </div>
+
+            <!-- Project 1: Interior Texture -->
+            <div class="mb-10">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+                <h4 class="font-title text-base lg:text-lg" style="color: var(--color-text-primary);">内饰零部件数据质感提升</h4>
+                <span class="font-mono text-xs whitespace-nowrap" style="color: var(--color-text-tertiary);">2025.09 - 至今</span>
+              </div>
+              <p class="font-body text-sm lg:text-base pl-4" style="color: var(--color-text-secondary); line-height: var(--line-height-relaxed); border-left: 2px solid var(--color-accent-muted);">针对内饰零部件防滑纹纹理开展研发，平衡造型设计美感与工程性能要求，以高精度标准完成参数化数据制作。</p>
+            </div>
+
+            <!-- Project 2: GH Plugin -->
+            <div class="mb-10">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+                <h4 class="font-title text-base lg:text-lg" style="color: var(--color-text-primary);">GH 插件开发与算法流程研发</h4>
+                <span class="font-mono text-xs whitespace-nowrap" style="color: var(--color-text-tertiary);">2025.09 - 至今</span>
+              </div>
+              <ul class="space-y-3 pl-4" style="border-left: 2px solid var(--color-accent-muted);">
+                <li class="font-body text-sm lg:text-base" style="color: var(--color-text-secondary); line-height: var(--line-height-relaxed);">
+                  <span class="inline-block w-1.5 h-1.5 rounded-full mr-3 shrink-0 mt-2" style="background-color: var(--color-accent);"></span>扬声器纹理设计研发：搭建参数快速迭代方案，建立参数关联模型，将单次参数调整验证周期大幅缩短
+                </li>
+                <li class="font-body text-sm lg:text-base" style="color: var(--color-text-secondary); line-height: var(--line-height-relaxed);">
+                  <span class="inline-block w-1.5 h-1.5 rounded-full mr-3 shrink-0 mt-2" style="background-color: var(--color-accent);"></span>研发标准化纹理，实现全参数化、全自动化匹配 CAS 面算法，实现一键匹配网罩面
+                </li>
+              </ul>
+            </div>
+
+            <!-- Project 3: Exterior Grille -->
+            <div class="mb-10">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+                <h4 class="font-title text-base lg:text-lg" style="color: var(--color-text-primary);">外饰格栅与车标参数化建模</h4>
+                <span class="font-mono text-xs whitespace-nowrap" style="color: var(--color-text-tertiary);">2025.09 - 至今</span>
+              </div>
+              <ul class="space-y-3 pl-4" style="border-left: 2px solid var(--color-accent-muted);">
+                <li class="font-body text-sm lg:text-base" style="color: var(--color-text-secondary); line-height: var(--line-height-relaxed);">
+                  <span class="inline-block w-1.5 h-1.5 rounded-full mr-3 shrink-0 mt-2" style="background-color: var(--color-accent);"></span>精准完成外饰格栅造型排布，分析造型美学与空气动力学
+                </li>
+                <li class="font-body text-sm lg:text-base" style="color: var(--color-text-secondary); line-height: var(--line-height-relaxed);">
+                  <span class="inline-block w-1.5 h-1.5 rounded-full mr-3 shrink-0 mt-2" style="background-color: var(--color-accent);"></span>开展格栅光影效果可视化分析（GH 模拟人眼视角）
+                </li>
+                <li class="font-body text-sm lg:text-base" style="color: var(--color-text-secondary); line-height: var(--line-height-relaxed);">
+                  <span class="inline-block w-1.5 h-1.5 rounded-full mr-3 shrink-0 mt-2" style="background-color: var(--color-accent);"></span>制作车标参数化纹理模型，输出包含完整参数化逻辑的数字模型
+                </li>
+              </ul>
+            </div>
+
+            <!-- Project 4: CMF -->
+            <div>
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+                <h4 class="font-title text-base lg:text-lg" style="color: var(--color-text-primary);">CMF 参数数据制作</h4>
+                <span class="font-mono text-xs whitespace-nowrap" style="color: var(--color-text-tertiary);">2025.08 - 至今</span>
+              </div>
+              <ul class="space-y-3 pl-4" style="border-left: 2px solid var(--color-accent-muted);">
+                <li class="font-body text-sm lg:text-base" style="color: var(--color-text-secondary); line-height: var(--line-height-relaxed);">
+                  <span class="inline-block w-1.5 h-1.5 rounded-full mr-3 shrink-0 mt-2" style="background-color: var(--color-accent);"></span>座椅绗缝打孔（开发自适应打孔算法）
+                </li>
+                <li class="font-body text-sm lg:text-base" style="color: var(--color-text-secondary); line-height: var(--line-height-relaxed);">
+                  <span class="inline-block w-1.5 h-1.5 rounded-full mr-3 shrink-0 mt-2" style="background-color: var(--color-accent);"></span>内饰软表面、装饰条参数数据建模（基于 C# 开发随机点阵算法）
+                </li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Education Section -->
+  <section class="py-16 lg:py-24" style="background-color: var(--color-bg-primary);">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <h2 class="font-title text-2xl lg:text-3xl mb-12" style="color: var(--color-text-primary); border-bottom: 2px solid var(--color-accent); display: inline-block; padding-bottom: 8px;">教育背景</h2>
+
+      <div class="rounded-lg p-6 lg:p-8" style="background-color: var(--color-bg-tertiary);">
+        <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+          <div>
+            <h3 class="font-title text-xl lg:text-2xl" style="color: var(--color-text-primary);">中国矿业大学</h3>
+            <p class="mt-2 font-body text-sm" style="color: var(--color-accent);">211 / 双一流</p>
+          </div>
+          <div class="text-left sm:text-right shrink-0">
+            <p class="font-body text-sm" style="color: var(--color-text-secondary);">本科 / 建筑学</p>
+            <p class="font-mono text-xs mt-1" style="color: var(--color-text-tertiary);">2020.09 - 2025.06</p>
+          </div>
+        </div>
+        <p class="mt-4 font-body text-sm lg:text-base" style="color: var(--color-text-secondary); line-height: var(--line-height-relaxed);">课程设计成绩优异，注重形式秩序与逻辑表达</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tech Stack Section -->
+  <section class="py-16 lg:py-24" style="background-color: var(--color-bg-secondary);">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <h2 class="font-title text-2xl lg:text-3xl mb-12" style="color: var(--color-text-primary); border-bottom: 2px solid var(--color-accent); display: inline-block; padding-bottom: 8px;">技术栈</h2>
+
+      <div class="flex flex-wrap gap-3">
+        <span class="inline-flex items-center justify-center whitespace-nowrap px-4 py-2 rounded-lg font-body text-sm" style="background-color: var(--color-bg-tertiary); border: 1px solid var(--color-accent-muted); color: var(--color-accent);">Grasshopper</span>
+        <span class="inline-flex items-center justify-center whitespace-nowrap px-4 py-2 rounded-lg font-body text-sm" style="background-color: var(--color-bg-tertiary); border: 1px solid var(--color-accent-muted); color: var(--color-accent);">Rhino</span>
+        <span class="inline-flex items-center justify-center whitespace-nowrap px-4 py-2 rounded-lg font-body text-sm" style="background-color: var(--color-bg-tertiary); border: 1px solid var(--color-accent-muted); color: var(--color-accent);">C#</span>
+        <span class="inline-flex items-center justify-center whitespace-nowrap px-4 py-2 rounded-lg font-body text-sm" style="background-color: var(--color-bg-tertiary); border: 1px solid var(--color-accent-muted); color: var(--color-accent);">Python</span>
+        <span class="inline-flex items-center justify-center whitespace-nowrap px-4 py-2 rounded-lg font-body text-sm" style="background-color: var(--color-bg-tertiary); border: 1px solid var(--color-accent-muted); color: var(--color-accent);">Rhinocommon API</span>
+        <span class="inline-flex items-center justify-center whitespace-nowrap px-4 py-2 rounded-lg font-body text-sm" style="background-color: var(--color-bg-tertiary); border: 1px solid var(--color-accent-muted); color: var(--color-accent);">CAD</span>
+        <span class="inline-flex items-center justify-center whitespace-nowrap px-4 py-2 rounded-lg font-body text-sm" style="background-color: var(--color-bg-tertiary); border: 1px solid var(--color-accent-muted); color: var(--color-accent);">SketchUp</span>
+        <span class="inline-flex items-center justify-center whitespace-nowrap px-4 py-2 rounded-lg font-body text-sm" style="background-color: var(--color-bg-tertiary); border: 1px solid var(--color-accent-muted); color: var(--color-accent);">PS</span>
+        <span class="inline-flex items-center justify-center whitespace-nowrap px-4 py-2 rounded-lg font-body text-sm" style="background-color: var(--color-bg-tertiary); border: 1px solid var(--color-accent-muted); color: var(--color-accent);">AI</span>
+        <span class="inline-flex items-center justify-center whitespace-nowrap px-4 py-2 rounded-lg font-body text-sm" style="background-color: var(--color-bg-tertiary); border: 1px solid var(--color-accent-muted); color: var(--color-accent);">Alias</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-12 border-t" style="border-color: var(--color-line-subtle); background-color: var(--color-bg-primary);">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="font-body text-sm" style="color: var(--color-text-tertiary);">&copy; 2025 夏云荻. All rights reserved.</p>
+      <div class="flex items-center gap-6">
+        <a href="index.html" class="font-body text-sm transition-colors duration-200 hover:opacity-80" style="color: var(--color-text-tertiary);">首页</a>
+        <a href="works.html" class="font-body text-sm transition-colors duration-200 hover:opacity-80" style="color: var(--color-text-tertiary);">作品</a>
+        <a href="about.html" class="font-body text-sm" style="color: var(--color-text-secondary);">关于我</a>
+        <a href="contact.html" class="font-body text-sm transition-colors duration-200 hover:opacity-80" style="color: var(--color-text-tertiary);">联系</a>
+      </div>
+    </div>
+  </footer>
+
+</main>
+<script>lucide.createIcons();</script>
+</body>
+</html>

@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>联系方式 / Contact - 夏云荻 Parametric Design Portfolio</title>
+    <style id="theme-vars">
+/* === Brand Design Tokens: Parametric Portfolio (Dark Tech) === */
+:root {
+  /* --- Color System --- */
+  --color-bg-primary: #0a0a0f;
+  --color-bg-secondary: #111118;
+  --color-bg-tertiary: #1a1a24;
+  --color-bg-elevated: #222230;
+  --color-surface: #2a2a3a;
+  --color-surface-hover: #33334a;
+
+  --color-text-primary: #f0f0f5;
+  --color-text-secondary: #a0a0b8;
+  --color-text-tertiary: #6b6b85;
+  --color-text-inverse: #0a0a0f;
+
+  --color-accent: #00e5a0;
+  --color-accent-dim: #00b87f;
+  --color-accent-muted: rgba(0, 229, 160, 0.15);
+  --color-accent-glow: rgba(0, 229, 160, 0.3);
+
+  --color-line: #2a2a3a;
+  --color-line-subtle: #1e1e2a;
+
+  --state-success: #00e5a0;
+  --state-warning: #f5a623;
+  --state-error: #ff4757;
+  --state-info: #4fc3f7;
+
+  /* --- Typography --- */
+  --font-display: 'Space Grotesk', 'Noto Sans SC', system-ui, sans-serif;
+  --font-body: 'Noto Sans SC', 'Space Grotesk', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+
+  --font-size-display-xl: clamp(2.5rem, 6vw, 4.5rem);
+  --font-size-display: clamp(2rem, 4vw, 3rem);
+  --font-size-title: clamp(1.5rem, 2.5vw, 2rem);
+  --font-size-subtitle: clamp(1.125rem, 1.5vw, 1.375rem);
+  --font-size-body: 1rem;
+  --font-size-body-sm: 0.875rem;
+  --font-size-caption: 0.75rem;
+
+  --line-height-tight: 1.15;
+  --line-height-normal: 1.6;
+  --line-height-relaxed: 1.8;
+
+  --font-weight-display: 700;
+  --font-weight-title: 600;
+  --font-weight-body: 400;
+  --font-weight-caption: 300;
+
+  --letter-spacing-tight: -0.03em;
+  --letter-spacing-normal: 0;
+  --letter-spacing-wide: 0.08em;
+  --letter-spacing-widest: 0.15em;
+
+  /* --- Spacing --- */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+  --space-4xl: 96px;
+  --space-5xl: 128px;
+
+  /* --- Shape --- */
+  --radius-sm: 2px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  /* --- Surface & Depth --- */
+  --surface-bg-01: var(--color-bg-primary);
+  --surface-bg-02: var(--color-bg-secondary);
+  --surface-bg-03: var(--color-bg-tertiary);
+  --surface-text-01: var(--color-text-primary);
+  --surface-text-02: var(--color-text-secondary);
+
+  /* --- Animation --- */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 300ms;
+  --duration-slow: 500ms;
+}
+
+/* === Typography Classes === */
+.font-display {
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-display);
+  letter-spacing: var(--letter-spacing-tight);
+  line-height: var(--line-height-tight);
+}
+
+.font-title {
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-title);
+  letter-spacing: var(--letter-spacing-tight);
+  line-height: var(--line-height-tight);
+}
+
+.font-body {
+  font-family: var(--font-body);
+  font-weight: var(--font-weight-body);
+  line-height: var(--line-height-normal);
+}
+
+.font-caption {
+  font-family: var(--font-body);
+  font-weight: var(--font-weight-caption);
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+  letter-spacing: var(--letter-spacing-wide);
+}
+
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-accent: var(--color-accent);
+  }
+  @layer base {
+    body { background: var(--color-bg-primary); color: var(--color-text-primary); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
+    </style>
+    <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      [data-icon] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        background-color: currentColor;
+      }
+    </style>
+</head>
+<body class="min-h-screen font-sans antialiased">
+    <main>
+        <!-- Header / Navigation -->
+        <nav class="w-full border-b" style="border-color: var(--color-line-subtle);">
+            <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+                <a href="index.html" data-dom-id="nav-home" class="font-display text-lg tracking-tight" style="color: var(--color-text-primary); font-size: var(--font-size-subtitle);">
+                    YUNDI XIA
+                </a>
+                <div class="flex items-center gap-8">
+                    <a href="works.html" data-dom-id="nav-works" class="font-caption transition-colors duration-300 hover:opacity-80" style="color: var(--color-text-secondary); font-size: var(--font-size-body-sm);">
+                        WORKS
+                    </a>
+                    <a href="about.html" data-dom-id="nav-about" class="font-caption transition-colors duration-300 hover:opacity-80" style="color: var(--color-text-secondary); font-size: var(--font-size-body-sm);">
+                        ABOUT
+                    </a>
+                    <a href="contact.html" data-dom-id="nav-contact" class="font-caption transition-colors duration-300" style="color: var(--color-accent); font-size: var(--font-size-body-sm);">
+                        CONTACT
+                    </a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Contact Section -->
+        <section class="relative flex items-center justify-center" style="min-height: calc(100vh - 73px);">
+
+            <!-- Geometric Decorations -->
+            <div class="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+                <!-- Top-left corner accent lines -->
+                <div class="absolute top-12 left-8" style="width: 80px; height: 80px;">
+                    <div class="absolute top-0 left-0 w-full" style="height: 1px; background: var(--color-line);"></div>
+                    <div class="absolute top-0 left-0 h-full" style="width: 1px; background: var(--color-line);"></div>
+                    <div class="absolute top-2 left-2 w-1.5 h-1.5" style="background: var(--color-accent);"></div>
+                </div>
+                <!-- Top-right corner accent lines -->
+                <div class="absolute top-12 right-8" style="width: 80px; height: 80px;">
+                    <div class="absolute top-0 right-0 w-full" style="height: 1px; background: var(--color-line);"></div>
+                    <div class="absolute top-0 right-0 h-full" style="width: 1px; background: var(--color-line);"></div>
+                    <div class="absolute top-2 right-2 w-1.5 h-1.5" style="background: var(--color-accent);"></div>
+                </div>
+                <!-- Bottom-left corner accent lines -->
+                <div class="absolute bottom-12 left-8" style="width: 80px; height: 80px;">
+                    <div class="absolute bottom-0 left-0 w-full" style="height: 1px; background: var(--color-line);"></div>
+                    <div class="absolute bottom-0 left-0 h-full" style="width: 1px; background: var(--color-line);"></div>
+                    <div class="absolute bottom-2 left-2 w-1.5 h-1.5" style="background: var(--color-accent);"></div>
+                </div>
+                <!-- Bottom-right corner accent lines -->
+                <div class="absolute bottom-12 right-8" style="width: 80px; height: 80px;">
+                    <div class="absolute bottom-0 right-0 w-full" style="height: 1px; background: var(--color-line);"></div>
+                    <div class="absolute bottom-0 right-0 h-full" style="width: 1px; background: var(--color-line);"></div>
+                    <div class="absolute bottom-2 right-2 w-1.5 h-1.5" style="background: var(--color-accent);"></div>
+                </div>
+                <!-- Subtle grid pattern overlay -->
+                <div class="absolute inset-0 opacity-[0.03]" style="background-image: linear-gradient(var(--color-accent) 1px, transparent 1px), linear-gradient(90deg, var(--color-accent) 1px, transparent 1px); background-size: 60px 60px;"></div>
+                <!-- Decorative parametric dots -->
+                <div class="absolute" style="top: 25%; left: 15%; width: 4px; height: 4px; background: var(--color-accent); opacity: 0.2;"></div>
+                <div class="absolute" style="top: 35%; left: 12%; width: 3px; height: 3px; background: var(--color-accent); opacity: 0.15;"></div>
+                <div class="absolute" style="top: 70%; right: 18%; width: 4px; height: 4px; background: var(--color-accent); opacity: 0.2;"></div>
+                <div class="absolute" style="top: 20%; right: 22%; width: 3px; height: 3px; background: var(--color-accent); opacity: 0.15;"></div>
+                <div class="absolute" style="top: 60%; left: 20%; width: 2px; height: 2px; background: var(--color-accent); opacity: 0.1;"></div>
+                <div class="absolute" style="top: 80%; right: 25%; width: 3px; height: 3px; background: var(--color-accent); opacity: 0.12;"></div>
+            </div>
+
+            <!-- Main Contact Card -->
+            <div class="relative z-10 w-full max-w-[600px] mx-auto px-6 py-12">
+                <!-- Page Title -->
+                <div class="text-center mb-10">
+                    <h1 class="font-display mb-3" style="font-size: var(--font-size-display); color: var(--color-text-primary); text-wrap: balance; word-break: keep-all; overflow-wrap: break-word;">
+                        联系我 / GET IN TOUCH
+                    </h1>
+                    <p class="font-body" style="font-size: var(--font-size-subtitle); color: var(--color-text-secondary);">
+                        期待与你的合作交流
+                    </p>
+                </div>
+
+                <!-- Contact Info Card -->
+                <div class="p-6 sm:p-8" style="background: var(--color-bg-tertiary); border: 1px solid var(--color-line); border-radius: var(--radius-md);">
+                    <!-- Phone -->
+                    <div class="flex items-center gap-4 py-4" style="border-bottom: 1px solid var(--color-line-subtle);">
+                        <div class="shrink-0 flex items-center justify-center" style="width: 40px; height: 40px; background: var(--color-accent-muted); border-radius: var(--radius-sm);">
+                            <i data-lucide="phone" style="width: 18px; height: 18px; color: var(--color-accent);"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="font-caption mb-1" style="font-size: var(--font-size-caption); color: var(--color-text-tertiary);">电话 / PHONE</p>
+                            <p class="font-body truncate" style="font-size: var(--font-size-body); color: var(--color-text-primary);">15681180099</p>
+                        </div>
+                    </div>
+                    <!-- Email -->
+                    <div class="flex items-center gap-4 py-4" style="border-bottom: 1px solid var(--color-line-subtle);">
+                        <div class="shrink-0 flex items-center justify-center" style="width: 40px; height: 40px; background: var(--color-accent-muted); border-radius: var(--radius-sm);">
+                            <i data-lucide="mail" style="width: 18px; height: 18px; color: var(--color-accent);"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="font-caption mb-1" style="font-size: var(--font-size-caption); color: var(--color-text-tertiary);">邮箱 / EMAIL</p>
+                            <p class="font-body truncate" style="font-size: var(--font-size-body); color: var(--color-text-primary);">953130582@qq.com</p>
+                        </div>
+                    </div>
+                    <!-- Xiaohongshu -->
+                    <div class="flex items-center gap-4 py-4" style="border-bottom: 1px solid var(--color-line-subtle);">
+                        <div class="shrink-0 flex items-center justify-center" style="width: 40px; height: 40px; background: var(--color-accent-muted); border-radius: var(--radius-sm);">
+                            <i data-lucide="bookmark" style="width: 18px; height: 18px; color: var(--color-accent);"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="font-caption mb-1" style="font-size: var(--font-size-caption); color: var(--color-text-tertiary);">小红书 / XIAOHONGSHU</p>
+                            <a href="#" class="font-body truncate inline-flex items-center gap-1 transition-colors duration-300" style="font-size: var(--font-size-body); color: var(--color-text-primary); text-decoration: none;">
+                                绝杀球给我
+                                <i data-lucide="external-link" style="width: 14px; height: 14px; color: var(--color-text-tertiary);"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <!-- Location -->
+                    <div class="flex items-center gap-4 py-4">
+                        <div class="shrink-0 flex items-center justify-center" style="width: 40px; height: 40px; background: var(--color-accent-muted); border-radius: var(--radius-sm);">
+                            <i data-lucide="map-pin" style="width: 18px; height: 18px; color: var(--color-accent);"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="font-caption mb-1" style="font-size: var(--font-size-caption); color: var(--color-text-tertiary);">所在地 / LOCATION</p>
+                            <p class="font-body truncate" style="font-size: var(--font-size-body); color: var(--color-text-primary);">广东</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Message Form Card -->
+                <div class="mt-6 p-6 sm:p-8" style="background: var(--color-bg-tertiary); border: 1px solid var(--color-line); border-top: 1px solid var(--color-accent); border-radius: var(--radius-md);">
+                    <h2 class="font-title mb-6" style="font-size: var(--font-size-title); color: var(--color-text-primary);">
+                        留言 / SEND A MESSAGE
+                    </h2>
+                    <form onsubmit="return false;" class="flex flex-col gap-5">
+                        <!-- Name -->
+                        <div>
+                            <label class="font-caption block mb-2" style="font-size: var(--font-size-caption); color: var(--color-text-tertiary);" for="contact-name">姓名 / NAME</label>
+                            <input type="text" id="contact-name" placeholder="请输入您的姓名" class="w-full px-4 py-3 font-body outline-none transition-colors duration-300" style="font-size: var(--font-size-body); background: var(--color-bg-secondary); border: 1px solid var(--color-line); border-radius: var(--radius-sm); color: var(--color-text-primary);">
+                        </div>
+                        <!-- Email -->
+                        <div>
+                            <label class="font-caption block mb-2" style="font-size: var(--font-size-caption); color: var(--color-text-tertiary);" for="contact-email">邮箱 / EMAIL</label>
+                            <input type="email" id="contact-email" placeholder="请输入您的邮箱" class="w-full px-4 py-3 font-body outline-none transition-colors duration-300" style="font-size: var(--font-size-body); background: var(--color-bg-secondary); border: 1px solid var(--color-line); border-radius: var(--radius-sm); color: var(--color-text-primary);">
+                        </div>
+                        <!-- Message -->
+                        <div>
+                            <label class="font-caption block mb-2" style="font-size: var(--font-size-caption); color: var(--color-text-tertiary);" for="contact-message">留言 / MESSAGE</label>
+                            <textarea id="contact-message" rows="5" placeholder="请输入您的留言内容..." class="w-full px-4 py-3 font-body outline-none resize-none transition-colors duration-300" style="font-size: var(--font-size-body); background: var(--color-bg-secondary); border: 1px solid var(--color-line); border-radius: var(--radius-sm); color: var(--color-text-primary);"></textarea>
+                        </div>
+                        <!-- Submit Button -->
+                        <button type="submit" class="self-start px-8 py-3 font-title transition-all duration-300" style="font-size: var(--font-size-body); background: var(--color-accent); color: var(--color-text-inverse); border: none; border-radius: var(--radius-sm); cursor: pointer;">
+                            发送消息
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="w-full py-6" style="border-top: 1px solid var(--color-line-subtle);">
+            <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p class="font-body" style="font-size: var(--font-size-caption); color: var(--color-text-tertiary);">
+                    &copy; 2024 Yundi Xia. All rights reserved.
+                </p>
+                <p class="font-mono" style="font-size: var(--font-size-caption); color: var(--color-text-tertiary);">
+                    Parametric Design Portfolio
+                </p>
+            </div>
+        </footer>
+    </main>
+
+    <style>
+        /* Form input focus states */
+        #contact-name:focus,
+        #contact-email:focus,
+        #contact-message:focus {
+            border-color: var(--color-accent) !important;
+            box-shadow: 0 0 0 1px var(--color-accent-muted);
+        }
+
+        /* Submit button hover */
+        button[type="submit"]:hover {
+            background: var(--color-accent-dim) !important;
+        }
+
+        /* Xiaohongshu link hover */
+        a[href="#"]:hover {
+            color: var(--color-accent) !important;
+        }
+
+        /* Input placeholder styling */
+        input::placeholder,
+        textarea::placeholder {
+            color: var(--color-text-tertiary);
+        }
+    </style>
+
+    <script>lucide.createIcons();</script>
+</body>
+</html>

@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>夏云荻 | Parametric Designer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style id="theme-vars">
+/* === Brand Design Tokens: Parametric Portfolio (Dark Tech) === */
+:root {
+  /* --- Color System --- */
+  --color-bg-primary: #0a0a0f;
+  --color-bg-secondary: #111118;
+  --color-bg-tertiary: #1a1a24;
+  --color-bg-elevated: #222230;
+  --color-surface: #2a2a3a;
+  --color-surface-hover: #33334a;
+
+  --color-text-primary: #f0f0f5;
+  --color-text-secondary: #a0a0b8;
+  --color-text-tertiary: #6b6b85;
+  --color-text-inverse: #0a0a0f;
+
+  --color-accent: #00e5a0;
+  --color-accent-dim: #00b87f;
+  --color-accent-muted: rgba(0, 229, 160, 0.15);
+  --color-accent-glow: rgba(0, 229, 160, 0.3);
+
+  --color-line: #2a2a3a;
+  --color-line-subtle: #1e1e2a;
+
+  --state-success: #00e5a0;
+  --state-warning: #f5a623;
+  --state-error: #ff4757;
+  --state-info: #4fc3f7;
+
+  /* --- Typography --- */
+  --font-display: 'Space Grotesk', 'Noto Sans SC', system-ui, sans-serif;
+  --font-body: 'Noto Sans SC', 'Space Grotesk', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+
+  --font-size-display-xl: clamp(2.5rem, 6vw, 4.5rem);
+  --font-size-display: clamp(2rem, 4vw, 3rem);
+  --font-size-title: clamp(1.5rem, 2.5vw, 2rem);
+  --font-size-subtitle: clamp(1.125rem, 1.5vw, 1.375rem);
+  --font-size-body: 1rem;
+  --font-size-body-sm: 0.875rem;
+  --font-size-caption: 0.75rem;
+
+  --line-height-tight: 1.15;
+  --line-height-normal: 1.6;
+  --line-height-relaxed: 1.8;
+
+  --font-weight-display: 700;
+  --font-weight-title: 600;
+  --font-weight-body: 400;
+  --font-weight-caption: 300;
+
+  --letter-spacing-tight: -0.03em;
+  --letter-spacing-normal: 0;
+  --letter-spacing-wide: 0.08em;
+  --letter-spacing-widest: 0.15em;
+
+  /* --- Spacing --- */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+  --space-4xl: 96px;
+  --space-5xl: 128px;
+
+  /* --- Shape --- */
+  --radius-sm: 2px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  /* --- Surface & Depth --- */
+  --surface-bg-01: var(--color-bg-primary);
+  --surface-bg-02: var(--color-bg-secondary);
+  --surface-bg-03: var(--color-bg-tertiary);
+  --surface-text-01: var(--color-text-primary);
+  --surface-text-02: var(--color-text-secondary);
+
+  /* --- Animation --- */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 300ms;
+  --duration-slow: 500ms;
+}
+
+/* === Typography Classes === */
+.font-display {
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-display);
+  letter-spacing: var(--letter-spacing-tight);
+  line-height: var(--line-height-tight);
+}
+.font-title {
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-title);
+  letter-spacing: var(--letter-spacing-tight);
+  line-height: var(--line-height-tight);
+}
+.font-body {
+  font-family: var(--font-body);
+  font-weight: var(--font-weight-body);
+  line-height: var(--line-height-normal);
+}
+.font-caption {
+  font-family: var(--font-body);
+  font-weight: var(--font-weight-caption);
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+}
+.font-mono {
+  font-family: var(--font-mono);
+  letter-spacing: var(--letter-spacing-wide);
+}
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-accent: var(--color-accent);
+  }
+  @layer base {
+    body { background: var(--color-bg-primary); color: var(--color-text-primary); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
+    </style>
+    <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      [data-icon] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        background-color: currentColor;
+      }
+      /* Page visibility */
+      .page-section { display: none; }
+      .page-section.active { display: block; }
+      /* Nav active state */
+      .nav-link { color: var(--color-text-secondary); transition: color var(--duration-fast) var(--ease-out-expo); cursor: pointer; }
+      .nav-link:hover { color: var(--color-accent); }
+      .nav-link.active { color: var(--color-accent); border-bottom: 1px solid var(--color-accent); padding-bottom: 2px; }
+      /* Card hover accent border (home featured works) */
+      .featured-card { transition: border-color var(--duration-fast) var(--ease-out-expo); }
+      .featured-card:hover { border-color: var(--color-accent) !important; }
+      /* Work card hover */
+      .work-card { transition: background-color var(--duration-normal) var(--ease-in-out), border-color var(--duration-normal) var(--ease-in-out); }
+      .work-card:hover { background: var(--color-surface-hover); border-left-color: var(--color-accent); }
+      /* Flip card container */
+      .card-flip {
+        perspective: 1000px;
+        cursor: pointer;
+        min-height: 160px;
+      }
+      .card-flip-inner {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        min-height: 160px;
+        transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        transform-style: preserve-3d;
+      }
+      .card-flip.flipped .card-flip-inner {
+        transform: rotateY(180deg);
+      }
+      .card-flip-front,
+      .card-flip-back {
+        position: absolute;
+        top: 0; left: 0;
+        width: 100%;
+        height: 100%;
+        backface-visibility: hidden;
+        border-radius: 0.5rem;
+        overflow: hidden;
+      }
+      .card-flip-front {
+        z-index: 1;
+      }
+      .card-flip-back {
+        transform: rotateY(180deg);
+        background: var(--color-bg-secondary);
+        border: 1px solid var(--color-line);
+        border-radius: 0.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px;
+      }
+      .card-flip-back img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+        border-radius: 4px;
+      }
+      .card-flip-hint {
+        position: absolute;
+        bottom: 8px;
+        right: 8px;
+        font-size: 10px;
+        color: var(--color-text-tertiary);
+        opacity: 0.5;
+        pointer-events: none;
+      }
+      .card-flip-link {
+        position: absolute;
+        bottom: 8px;
+        left: 8px;
+        font-size: 11px;
+        color: var(--color-accent);
+        opacity: 0;
+        transition: opacity 0.3s;
+        pointer-events: none;
+        text-decoration: none;
+      }
+      .card-flip.flipped .card-flip-link {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      /* CTA button hover */
+      .cta-primary:hover { background: var(--color-accent-dim) !important; }
+      .cta-secondary:hover { border-color: var(--color-accent) !important; color: var(--color-accent) !important; }
+      /* Footer link hover */
+      footer a:hover { color: var(--color-accent) !important; }
+      /* Form input focus states */
+      .form-input:focus { border-color: var(--color-accent) !important; box-shadow: 0 0 0 1px var(--color-accent-muted); }
+      /* Input placeholder */
+      input::placeholder, textarea::placeholder { color: var(--color-text-tertiary); }
+      /* Submit button hover */
+      .submit-btn:hover { background: var(--color-accent-dim) !important; }
+      /* External link hover */
+      .ext-link:hover { color: var(--color-accent) !important; }
+      /* Hero image fallback */
+      .hero-fallback { background: linear-gradient(135deg, var(--color-bg-tertiary) 0%, var(--color-bg-secondary) 40%, var(--color-accent-muted) 100%); display: flex; align-items: center; justify-content: center; min-height: 400px; }
+      /* Reduced motion */
+      @media (prefers-reduced-motion: reduce) { * { transition-duration: 0ms !important; } }
+    </style>
+</head>
+<body class="min-h-screen font-sans antialiased">
+
+    <!-- ==================== NAVIGATION ==================== -->
+    <nav class="fixed top-0 left-0 w-full z-50" style="background: var(--color-bg-primary); border-bottom: 1px solid var(--color-line-subtle);">
+        <div class="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
+            <a class="font-display text-lg whitespace-nowrap" style="color: var(--color-text-primary); font-size: var(--font-size-title); cursor: pointer;" onclick="navigateTo('home')">夏云荻</a>
+            <div class="flex items-center gap-6">
+                <a class="nav-link font-body text-sm whitespace-nowrap active" data-page="home" onclick="navigateTo('home')">首页</a>
+                <a class="nav-link font-body text-sm whitespace-nowrap" data-page="works" onclick="navigateTo('works')">作品展示</a>
+                <a class="nav-link font-body text-sm whitespace-nowrap" data-page="about" onclick="navigateTo('about')">关于我</a>
+                <a class="nav-link font-body text-sm whitespace-nowrap" data-page="contact" onclick="navigateTo('contact')">联系方式</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== PAGE 1: HOME ==================== -->
+    <section id="page-home" class="page-section active">
+
+        <!-- Hero Section -->
+        <section class="relative flex items-center min-h-screen" style="background: var(--color-bg-primary); padding-top: 80px;">
+            <!-- Grid Pattern Background -->
+            <div class="absolute inset-0 opacity-10" style="background-image: linear-gradient(var(--color-line) 1px, transparent 1px), linear-gradient(90deg, var(--color-line) 1px, transparent 1px); background-size: 60px 60px;"></div>
+
+            <div class="relative max-w-7xl mx-auto px-6 w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- Left: Text Content -->
+                <div class="flex flex-col gap-6">
+                    <h1 class="font-display" style="font-size: var(--font-size-display-xl); color: var(--color-text-primary); text-wrap: balance; word-break: keep-all; overflow-wrap: break-word; letter-spacing: var(--letter-spacing-widest);">PARAMETRIC DESIGNER</h1>
+                    <p class="font-display" style="font-size: var(--font-size-subtitle); color: var(--color-text-secondary);">参数化汽车设计师</p>
+                    <p class="font-body" style="font-size: var(--font-size-body); color: var(--color-text-tertiary); max-width: 480px;">用算法与参数构建精确的设计世界 · Grasshopper / C# / Python</p>
+                    <div class="flex items-center gap-4 mt-4">
+                        <a class="cta-primary inline-flex items-center justify-center whitespace-nowrap font-body text-sm px-6 py-3 rounded-lg cursor-pointer" style="background: var(--color-accent); color: var(--color-text-inverse); border: 1px solid var(--color-accent); transition: background var(--duration-fast) var(--ease-out-expo);" onclick="navigateTo('works')">查看作品</a>
+                        <a class="cta-secondary inline-flex items-center justify-center whitespace-nowrap font-body text-sm px-6 py-3 rounded-lg cursor-pointer" style="background: transparent; color: var(--color-text-secondary); border: 1px solid var(--color-line); transition: border-color var(--duration-fast) var(--ease-out-expo);" onclick="navigateTo('about')">了解更多</a>
+                    </div>
+                </div>
+
+                <!-- Right: Hero Image -->
+                <div class="relative">
+                    <div class="relative overflow-hidden rounded-lg" style="border: 1px solid var(--color-line);">
+                        <img src="./assets/hero-parametric.jpg" alt="Parametric Design Visualization" class="w-full h-auto object-cover" style="max-height: 520px;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="hero-fallback" style="display:none;">
+                            <span class="font-mono text-sm" style="color: var(--color-text-tertiary);">PARAMETRIC VISUALIZATION</span>
+                        </div>
+                        <!-- Green Glow Overlay -->
+                        <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(135deg, transparent 40%, var(--color-accent-glow) 100%);"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Works Section -->
+        <section style="background: var(--color-bg-secondary); padding: var(--space-4xl) 0;">
+            <div class="max-w-7xl mx-auto px-6">
+                <h2 class="font-display mb-2" style="font-size: var(--font-size-display); color: var(--color-text-primary); text-wrap: balance; word-break: keep-all; overflow-wrap: break-word;">精选作品</h2>
+                <p class="font-body mb-10" style="font-size: var(--font-size-body-sm); color: var(--color-text-tertiary);">基于参数化思维的设计与开发实践</p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Card 1: GH Plugin Dev -->
+                    <article class="featured-card group flex flex-col rounded-lg overflow-hidden" style="background: var(--color-bg-tertiary); border: 1px solid var(--color-line);">
+                        <div class="p-5 flex flex-col gap-3 flex-1 min-w-0">
+                            <h3 class="font-title text-base truncate" style="color: var(--color-text-primary);">GH 插件开发</h3>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="inline-flex items-center justify-center whitespace-nowrap font-mono text-xs px-2 py-0.5 rounded-md" style="background: var(--color-accent-muted); color: var(--color-accent);">Grasshopper</span>
+                                <span class="inline-flex items-center justify-center whitespace-nowrap font-mono text-xs px-2 py-0.5 rounded-md" style="background: var(--color-accent-muted); color: var(--color-accent);">C#</span>
+                            </div>
+                            <p class="font-body text-sm line-clamp-3" style="color: var(--color-text-secondary);">C# 二次开发 Grasshopper 插件，实现参数化设计工作流的自动化与效率提升</p>
+                        </div>
+                    </article>
+
+                    <!-- Card 2: Random Dot Matrix -->
+                    <article class="featured-card group flex flex-col rounded-lg overflow-hidden" style="background: var(--color-bg-tertiary); border: 1px solid var(--color-line);">
+                        <div class="p-5 flex flex-col gap-3 flex-1 min-w-0">
+                            <h3 class="font-title text-base truncate" style="color: var(--color-text-primary);">随机点阵算法</h3>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="inline-flex items-center justify-center whitespace-nowrap font-mono text-xs px-2 py-0.5 rounded-md" style="background: var(--color-accent-muted); color: var(--color-accent);">C#</span>
+                                <span class="inline-flex items-center justify-center whitespace-nowrap font-mono text-xs px-2 py-0.5 rounded-md" style="background: var(--color-accent-muted); color: var(--color-accent);">Rhino</span>
+                            </div>
+                            <p class="font-body text-sm line-clamp-3" style="color: var(--color-text-secondary);">基于 C# 的参数化点阵生成算法，探索随机性与秩序之间的视觉表达</p>
+                        </div>
+                    </article>
+
+                    <!-- Card 3: Chladni Pattern -->
+                    <article class="featured-card group flex flex-col rounded-lg overflow-hidden" style="background: var(--color-bg-tertiary); border: 1px solid var(--color-line);">
+                        <div class="p-5 flex flex-col gap-3 flex-1 min-w-0">
+                            <h3 class="font-title text-base truncate" style="color: var(--color-text-primary);">克拉尼图形模拟</h3>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="inline-flex items-center justify-center whitespace-nowrap font-mono text-xs px-2 py-0.5 rounded-md" style="background: var(--color-accent-muted); color: var(--color-accent);">Grasshopper</span>
+                                <span class="inline-flex items-center justify-center whitespace-nowrap font-mono text-xs px-2 py-0.5 rounded-md" style="background: var(--color-accent-muted); color: var(--color-accent);">C#</span>
+                            </div>
+                            <p class="font-body text-sm line-clamp-3" style="color: var(--color-text-secondary);">声波与水纹参数化模拟，将物理振动转化为几何图案的视觉语言</p>
+                        </div>
+                    </article>
+
+                    <!-- Card 4: Parametric Texture Matching -->
+                    <article class="featured-card group flex flex-col rounded-lg overflow-hidden" style="background: var(--color-bg-tertiary); border: 1px solid var(--color-line);">
+                        <div class="p-5 flex flex-col gap-3 flex-1 min-w-0">
+                            <h3 class="font-title text-base truncate" style="color: var(--color-text-primary);">全参数化纹理匹配</h3>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="inline-flex items-center justify-center whitespace-nowrap font-mono text-xs px-2 py-0.5 rounded-md" style="background: var(--color-accent-muted); color: var(--color-accent);">Grasshopper</span>
+                                <span class="inline-flex items-center justify-center whitespace-nowrap font-mono text-xs px-2 py-0.5 rounded-md" style="background: var(--color-accent-muted); color: var(--color-accent);">Rhino</span>
+                            </div>
+                            <p class="font-body text-sm line-clamp-3" style="color: var(--color-text-secondary);">扬声器纹理标准化研发，建立全参数化纹理匹配的设计规范体系</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Overview Section -->
+        <section style="background: var(--color-bg-primary); padding: var(--space-4xl) 0;">
+            <div class="max-w-7xl mx-auto px-6">
+                <h2 class="font-display mb-2" style="font-size: var(--font-size-display); color: var(--color-text-primary); text-wrap: balance; word-break: keep-all; overflow-wrap: break-word;">核心技能</h2>
+                <p class="font-body mb-10" style="font-size: var(--font-size-body-sm); color: var(--color-text-tertiary);">工具与技术的掌握程度</p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                    <!-- Skill 1 -->
+                    <div class="flex flex-col gap-2 rounded-lg p-4" style="background: var(--color-bg-tertiary); border: 1px solid var(--color-line);">
+                        <div class="flex items-center justify-between min-w-0">
+                            <span class="font-title text-sm truncate" style="color: var(--color-text-primary);">Grasshopper</span>
+                            <span class="shrink-0 font-mono text-xs" style="color: var(--color-accent);">精通</span>
+                        </div>
+                        <span class="font-body text-xs" style="color: var(--color-text-tertiary);">参数化建模</span>
+                        <div class="w-full rounded-full overflow-hidden" style="height: 3px; background: var(--color-line);">
+                            <div class="h-full rounded-full" style="width: 95%; background: var(--color-accent);"></div>
+                        </div>
+                    </div>
+                    <!-- Skill 2 -->
+                    <div class="flex flex-col gap-2 rounded-lg p-4" style="background: var(--color-bg-tertiary); border: 1px solid var(--color-line);">
+                        <div class="flex items-center justify-between min-w-0">
+                            <span class="font-title text-sm truncate" style="color: var(--color-text-primary);">C# / Rhinocommon</span>
+                            <span class="shrink-0 font-mono text-xs" style="color: var(--color-accent);">熟练</span>
+                        </div>
+                        <span class="font-body text-xs" style="color: var(--color-text-tertiary);">插件开发</span>
+                        <div class="w-full rounded-full overflow-hidden" style="height: 3px; background: var(--color-line);">
+                            <div class="h-full rounded-full" style="width: 80%; background: var(--color-accent);"></div>
+                        </div>
+                    </div>
+                    <!-- Skill 3 -->
+                    <div class="flex flex-col gap-2 rounded-lg p-4" style="background: var(--color-bg-tertiary); border: 1px solid var(--color-line);">
+                        <div class="flex items-center justify-between min-w-0">
+                            <span class="font-title text-sm truncate" style="color: var(--color-text-primary);">Python</span>
+                            <span class="shrink-0 font-mono text-xs" style="color: var(--color-accent);">中级</span>
+                        </div>
+                        <span class="font-body text-xs" style="color: var(--color-text-tertiary);">编程开发</span>
+                        <div class="w-full rounded-full overflow-hidden" style="height: 3px; background: var(--color-line);">
+                            <div class="h-full rounded-full" style="width: 60%; background: var(--color-accent);"></div>
+                        </div>
+                    </div>
+                    <!-- Skill 4 -->
+                    <div class="flex flex-col gap-2 rounded-lg p-4" style="background: var(--color-bg-tertiary); border: 1px solid var(--color-line);">
+                        <div class="flex items-center justify-between min-w-0">
+                            <span class="font-title text-sm truncate" style="color: var(--color-text-primary);">Rhino 3D</span>
+                            <span class="shrink-0 font-mono text-xs" style="color: var(--color-accent);">精通</span>
+                        </div>
+                        <span class="font-body text-xs" style="color: var(--color-text-tertiary);">三维建模</span>
+                        <div class="w-full rounded-full overflow-hidden" style="height: 3px; background: var(--color-line);">
+                            <div class="h-full rounded-full" style="width: 90%; background: var(--color-accent);"></div>
+                        </div>
+                    </div>
+                    <!-- Skill 5 -->
+                    <div class="flex flex-col gap-2 rounded-lg p-4" style="background: var(--color-bg-tertiary); border: 1px solid var(--color-line);">
+                        <div class="flex items-center justify-between min-w-0">
+                            <span class="font-title text-sm truncate" style="color: var(--color-text-primary);">CAD / PS / AI</span>
+                            <span class="shrink-0 font-mono text-xs" style="color: var(--color-accent);">熟练</span>
+                        </div>
+                        <span class="font-body text-xs" style="color: var(--color-text-tertiary);">辅助设计</span>
+                        <div class="w-full rounded-full overflow-hidden" style="height: 3px; background: var(--color-line);">
+                            <div class="h-full rounded-full" style="width: 70%; background: var(--color-accent);"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer (Home) -->
+        <footer style="background: var(--color-bg-secondary); border-top: 1px solid var(--color-line-subtle); padding: var(--space-2xl) 0;">
+            <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
+                <p class="font-body text-sm" style="color: var(--color-text-tertiary);">&copy; 2026 夏云荻</p>
+                <div class="flex items-center gap-4">
+                    <a href="#" class="font-body text-sm whitespace-nowrap" style="color: var(--color-text-tertiary); transition: color var(--duration-fast) var(--ease-out-expo);">小红书</a>
+                    <a href="#" class="font-body text-sm whitespace-nowrap" style="color: var(--color-text-tertiary); transition: color var(--duration-fast) var(--ease-out-expo);">GitHub</a>
+                    <a class="font-body text-sm whitespace-nowrap cursor-pointer" style="color: var(--color-text-tertiary); transition: color var(--duration-fast) var(--ease-out-expo);" onclick="navigateTo('contact')">联系邮箱</a>
+                </div>
+            </div>
+        </footer>
+    </section>
+
+    <!-- ==================== PAGE 2: WORKS ==================== -->
+    <section id="page-works" class="page-section">
+
+        <!-- Page Title Section -->
+        <section class="pt-16 pb-12 md:pt-24 md:pb-16 px-6" style="padding-top: 100px;">
+            <div class="max-w-6xl mx-auto">
+                <h1 class="font-display" style="font-size: var(--font-size-display); color: var(--color-text-primary); text-wrap: balance; word-break: keep-all; overflow-wrap: break-word;">作品集 / WORKS</h1>
+                <p class="mt-4 font-body" style="font-size: 1.125rem; color: var(--color-text-secondary); max-width: 480px; line-height: var(--line-height-relaxed);">参数化设计实验与项目开发</p>
+                <div class="mt-6" style="width: 48px; height: 2px; background: var(--color-accent);"></div>
+            </div>
+        </section>
+
+        <!-- Category: Grasshopper 插件开发 -->
+        <section class="px-6 pb-16">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex items-center gap-4 mb-8">
+                    <h2 class="font-title whitespace-nowrap" style="font-size: var(--font-size-title); color: var(--color-text-primary);">Grasshopper 插件开发</h2>
+                    <div class="flex-1 h-px" style="background: var(--color-line);"></div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <!-- Card 1 -->
+                    <article class="work-card card-flip group rounded-lg border-l-2" style="background: var(--color-bg-tertiary); border-color: var(--color-accent-dim); border-top: 1px solid var(--color-line); border-right: 1px solid var(--color-line); border-bottom: 1px solid var(--color-line); padding: 0;" onclick="this.classList.toggle('flipped')">
+                        <div class="card-flip-inner">
+                            <div class="card-flip-front p-5">
+                                <div class="flex items-start justify-between gap-3 mb-3">
+                                    <h3 class="font-title text-base leading-snug" style="color: var(--color-text-primary);">VibeCoding: GH 文件生成插件</h3>
+                                </div>
+                                <div class="flex flex-wrap gap-2 mb-3">
+                                    <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg text-xs whitespace-nowrap font-mono" style="background: var(--color-accent-muted); color: var(--color-accent);">Grasshopper</span>
+                                    <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg text-xs whitespace-nowrap font-mono" style="background: var(--color-accent-muted); color: var(--color-accent);">Python</span>
+                                </div>
+                                <p class="text-sm line-clamp-2" style="color: var(--color-text-secondary);">基于 vibecoding 理念开发的 Grasshopper 文件自动生成工具</p>
+                                <span class="card-flip-hint">点击翻转</span>
+                            </div>
+                            <div class="card-flip-back">
+                                <img src="./assets/covers/cover_01.webp" alt="VibeCoding: GH 文件生成插件" onerror="this.style.display='none';this.parentElement.innerHTML='<span style=\'color:var(--color-text-tertiary);font-size:12px;\'>封面加载失败</span>'">
+                                <a class="card-flip-link" href="https://www.xiaohongshu.com/user/profile/5fe76b8e000000000101e0c0" target="_blank" rel="noopener" onclick="event.stopPropagation();">在小红书查看 →</a>
+                            </div>
+                        </div>
+                    </article>
+                    <!-- Card 2 -->
+                    <article class="work-card card-flip group rounded-lg border-l-2" style="background: var(--color-bg-tertiary); border-color: var(--color-accent-dim); border-top: 1px solid var(--color-line); border-right: 1px solid var(--color-line); border-bottom: 1px solid var(--color-line); padding: 0;" onclick="this.classList.toggle('flipped')">
+                        <div class="card-flip-inner">
+                            <div class="card-flip-front p-5">
+                                <div class="flex items-start justify-between gap-3 mb-3">
+                                    <h3 class="font-title text-base leading-snug" style="color: var(--color-text-primary);">我的第一个 .gha 文件</h3>
+                                </div>
+                                <div class="flex flex-wrap gap-2 mb-3">
+                                    <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg text-xs whitespace-nowrap font-mono" style="background: var(--color-accent-muted); color: var(--color-accent);">C#</span>
+                                    <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg text-xs whitespace-nowrap font-mono" style="background: var(--color-accent-muted); color: var(--color-accent);">Grasshopper</span>
+                                </div>
+                                <p class="text-sm line-clamp-2" style="color: var(--color-text-secondary);">首次 C# 二次开发实践，打包独立 Grasshopper 插件</p>
+                                <span class="card-flip-hint">点击翻转</span>
+                            </div>
+                            <div class="card-flip-back">
+                                <img src="./assets/covers/cover_03.webp" alt="我的第一个 .gha 文件" onerror="this.style.display='none';this.parentElement.innerHTML='<span style=\'color:var(--color-text-tertiary);font-size:12px;\'>封面加载失败</span>'">
+                                <a class="card-flip-link" href="https://www.xiaohongshu.com/user/profile/5fe76b8e000000000101e0c0" target="_blank" rel="noopener" onclick="event.stopPropagation();">在小红书查看 →</a>
+                            </div>
+                        </div>
+                    </article>
+                    <!-- Card 3 -->
+                    <article class="work-card card-flip group rounded-lg border-l-2" style="background: var(--color-bg-tertiary); border-color: var(--color-accent-dim); border-top: 1px solid var(--color-line); border-right: 1px solid var(--color-line); border-bottom: 1px solid var(--color-line); padding: 0;" onclick="this.classList.toggle('flipped')">
+                        <div class="card-flip-inner">
+                            <div class="card-flip-front p-5">
+                                <div class="flex items-start justify-between gap-3 mb-3">
+                                    <h3 class="font-title text-base leading-snug" style="color: var(--color-text-primary);">随机点插件应用</h3>
+                                </div>
+                                <div class="flex flex-wrap gap-2 mb-3">
+                                    <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg text-xs whitespace-nowrap font-mono" style="background: var(--color-accent-muted); color: var(--color-accent);">Grasshopper</span>
+                                    <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg text-xs whitespace-nowrap font-mono" style="background: var(--color-accent-muted); color: var(--color-accent);">C#</span>
+                                </div>
+                                <p class="text-sm line-clamp-2" style="color: var(--color-text-secondary);">自研随机点阵插件在纹理设计中的实际应用</p>
+                                <span class="card-flip-hint">点击翻转</span>
+                            </div>
+                            <div class="card-flip-back">
+                                <img src="./assets/covers/cover_02.webp" alt="随机点插件应用" onerror="this.style.display='none';this.parentElement.innerHTML='<span style=\'color:var(--color-text-tertiary);font-size:12px;\'>封面加载失败</span>'">
+                                <a class="card-flip-link" href="https://www.xiaohongshu.com/user/profile/5fe76b8e000000000101e0c0" target="_blank" rel="noopener" onclick="event.stopPropagation();">在小红书查看 →</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Category: C# in Grasshopper 编程 -->
+        <section class="px-6 pb-16">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex items-center gap-4 mb-8">
+                    <h2 class="font-title whitespace-nowrap" style="font-size: var(--font-size-title); color: var(--color-text-primary);">C# in Grasshopper 编程</h2>
+                    <div class="flex-1 h-px" style="background: var(--color-line);"></div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <!-- Card 4 -->
+                    <article class="work-card card-flip group rounded-lg border-l-2" style="background: var(--color-bg-tertiary); border-color: var(--color-accent-dim); border-top: 1px solid var(--color-line); border-right: 1px solid var(--color-line); border-bottom: 1px solid var(--color-line); padding: 0;" onclick="this.classList.toggle('flipped')">
+                        <div class="card-flip-inner">
+                            <div class="card-flip-front p-5">
+                                <h3 class="font-title text-base leading-snug mb-3" style="color: var(--color-text-primary);">DataTree 与 Transform 练习</h3>
+                                <div class="flex flex-wrap gap-2 mb-3">
+                                    <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg text-xs whitespace-nowrap font-mono" style="background: var(--color-accent-muted); color: var(--color-accent);">C#</span>
+                                    <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg text-xs whitespace-nowrap font-mono" style="background: var(--color-accent-muted); color: var(--color-accent);">DataTree</span>
+                                </div>
+                                <p class="text-sm line-clamp-2" style="color: var(--color-text-secondary);">Grasshopper 数据树结构与几何变换的 C# 编程实践</p>
+                                <span class="card-flip-hint">点击翻转</span>
+                            </div>
+                            <div class="card-flip-back">
+                                <img src="./assets/covers/cover_06.webp" alt="DataTree 与 Transform 练习" onerror="this.style.display='none';this.parentElement.innerHTML='<span style=\'color:var(--color-text-tertiary);font-size:12px;\'>封面加载失败</span>'">
+                                <a class="card-flip-link" href="https://www.xiaohongshu.com/user/profile/5fe76b8e000000000101e0c0" target="_blank" rel="noopener" onclick="event.stopPropagation();">在小红书查看 →</a>
+                            </div>
+                        </div>
+                    </article>
+                    <!-- Card 5 -->
+                    <article class="work-card card-flip group rounded-lg border-l-2" style="background: var(--color-bg-tertiary); border-color: var(--color-accent-dim); border-top: 1px solid var(--color-line); border-right: 1px solid var(--color-line); border-bottom: 1px solid var(--color-line); padding: 0;" onclick="this.classList.toggle('flipped')">
+                        <div class="card-flip-inner">
+                            <div class="card-flip-front p-5">
+                                <h3 class="font-title text-base leading-snug mb-3" style="color: var(--color-text-primary);">Mesh 小练习</h3>
+                                <div class="flex flex-wrap gap-2 mb-3">
+                                    <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg text-xs whitespace-nowrap font-mono" style="background: var(--color-accent-muted); color: var(--color-accent);">C#</span>
+                                    <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg text-xs whitespace-nowrap font-mono" style="background: var(--color-accent-muted); color: var(--color-accent);">Mesh</span>
+                                </div>
+                                <p class="text-sm line-clamp-2" style="color: var(--color-text-secondary);">C# 网格操作与三维几何构建探索</p>
+                                <span class="card-flip-hint">点击翻转</span>
+                            </div>
+                            <div class="card-flip-back">
+                                <img src="./assets/covers/cover_05.webp" alt="Mesh 小练习" onerror="this.style.display='none';this.parentElement.innerHTML='<span style=\'color:var(--color-text-tertiary);font-size:12px;\'>封面加载失败</span>'">
+                                <a class="card-flip-link" href="https://www.xiaohongshu.com/user/profile/5fe76b8e000000000101e0c0" target="_blank" rel="noopener" onclick="event.stopPropagation();">在小红书查看 →</a>
+                            </div>
+                        </div>
+                    </article>
+                    <!-- Card 6 -->
+                    <article class="work-card card-flip group rounded-lg border-l-2" style="background: var(--color-bg-tertiary); border-color: var(--color-accent-dim); border-top: 1px solid var(--color-line); border-right: 1px solid var(--color-line); border-bottom: 1px solid var(--color-line); padding: 0;" onclick="this.classList.toggle('flipped')">
+                        <div class="card-flip-inner">
+                            <div class="card-flip-front p-5">
+                                <h3 class="font-title text-base leading-snug mb-3" style="color: var(--color-text-primary);">让图案自己转自己</h3>
+                                <div class="flex flex-wrap gap-2 mb-3">
+                                    <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg text-xs whitespace-nowrap font-mono" style="background: var(--color-accent-muted); color: var(--color-accent);">C#</span>
+                                    <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg text-xs whitespace-nowrap font-mono" style="background: var(--color-accent-muted); color: var(--color-accent);">算法</span>
+                                </div>
+                                <p class="text-sm line-clamp-2" style="color: var(--color-text-secondary);">基于旋转变换算法的自动图案生成</p>
+                                <span class="card-flip-hint">点击翻转</span>
+                            </div>
+                            <div class="card-flip-back">
+                                <img src="./assets/covers/cover_08.webp" alt="让图案自己转自己" onerror="this.style.display='none';this.parentElement.innerHTML='<span style=\'color:var(--color-text-tertiary);font-size:12px;\'>封面加载失败</span>'">
+                                <a class="card-flip-link" href="https://www.xiaohongshu.com/user/profile/5fe76b8e000000000101e0c0" target="_blank" rel="noopener" onclick="event.stopPropagation();">在小红书查看 →</a>
+                            </div>
+                        </div>
+                    </article>
+                    <!-- Card 7 -->
+                    <article class="work-card card-flip group rounded-lg border-l-2" style="background: var(--color-bg-tertiary); border-color: var(--color-accent-dim); border-top: 1px solid var(--color-line); border-right: 1px solid var(--color-line); border-bottom: 1px solid var(--color-line); padding: 0;" onclick="this.classList.toggle('flipped')">
+                        <div class="card-flip-inner">
+                            <div class="card-flip-front p-5">
+                                <h3 class="font-title text-base leading-snug mb-3" style="color: var(--color-text-primary);">用点元素构建好玩的东西</h3>
+                                <div class="flex flex-wrap gap-2 mb-3">
+                                    <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg text-xs whitespace-nowrap font-mono" style="background: var(--color-accent-muted); color: var(--color-accent);">C#</span>
+                                    <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg text-xs whitespace-nowrap font-mono" style="background: var(--color-accent-muted); color: var(--color-accent);">点云</span>
+                                </div>
+                                <p class="text-sm line-clamp-2" style="color: var(--color-text-secondary);">点元素驱动的参数化图形创作</p>
+                                <span class="card-flip-hint">点击翻转</span>
+                            </div>
+                            <div class="card-flip-back">
+                                <img src="./assets/covers/cover_09.webp" alt="用点元素构建好玩的东西" onerror="this.style.display='none';this.parentElement.innerHTML='<span style=\'color:var(--color-text-tertiary);font-size:12px;\'>封面加载失败</span>'">
+                                <a class="card-flip-link" href="https://www.xiaohongshu.com/user/profile/5fe76b8e000000000101e0c0" target="_blank" rel="noopener" onclick="event.stopPropagation();">在小红书查看 →</a>
+                            </div>
+                        </div>
+                    </article>
+                    <!-- Card 8 -->
+                    <article class="work-card card-flip group rounded-lg border-l-2" style="background: var(--color-bg-tertiary); border-color: var(--color-accent-dim); border-top: 1px solid var(--color-line); border-right: 1px solid var(--color-line); border-bottom: 1px solid var(--color-line); padding: 0;" onclick="this.classList.toggle('flipped')">
+                        <div class="card-flip-inner">
+                            <div class="card-flip-front p-5">
+                                <h3 class="font-title text-base leading-snug mb-3" style="color: var(--color-text-primary);">模拟游动</h3>
+                                <div class="flex flex-wrap gap-2 mb-3">
+                                    <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg text-xs whitespace-nowrap font-mono" style="background: var(--color-accent-muted); color: var(--color-accent);">C#</span>
+                                    <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg text-xs whitespace-nowrap font-mono" style="background: var(--color-accent-muted); color: var(--color-accent);">动画</span>
+                                </div>
+                                <p class="text-sm line-clamp-2" style="color: var(--color-text-secondary);">C# 编程模拟流体运动的参数化动画</p>
+                                <span class="card-flip-hint">点击翻转</span>
+                            </div>
+                            <div class="card-flip-back">
+                                <img src="./assets/covers/cover_10.webp" alt="模拟游动" onerror="this.style.display='none';this.parentElement.innerHTML='<span style=\'color:var(--color-text-tertiary);font-size:12px;\'>封面加载失败</span>'">
+                                <a class="card-flip-link" href="https://www.xiaohongshu.com/user/profile/5fe76b8e000000000101e0c0" target="_blank" rel="noopener" onclick="event.stopPropagation();">在小红书查看 →</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Category: 参数化设计探索 -->
+        <section class="px-6 pb-16">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex items-center gap-4 mb-8">
+                    <h2 class="font-title whitespace-nowrap" style="font-size: var(--font-size-title); color: var(--color-text-primary);">参数化设计探索</h2>
+                    <div class="flex-1 h-px" style="background: var(--color-line);"></div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <!-- Card 9 -->
+                    <article class="work-card card-flip group rounded-lg border-l-2" style="background: var(--color-bg-tertiary); border-color: var(--color-accent-dim); border-top: 1px solid var(--color-line); border-right: 1px solid var(--color-line); border-bottom: 1px solid var(--color-line); padding: 0;" onclick="this.classList.toggle('flipped')">
+                        <div class="card-flip-inner">
+                            <div class="card-flip-front p-5">
+                                <h3 class="font-title text-base leading-snug mb-3" style="color: var(--color-text-primary);">声波/水纹参数模拟 (克拉尼图形)</h3>
+                                <div class="flex flex-wrap gap-2 mb-3">
+                                    <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg text-xs whitespace-nowrap font-mono" style="background: var(--color-accent-muted); color: var(--color-accent);">Grasshopper</span>
+                                    <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg text-xs whitespace-nowrap font-mono" style="background: var(--color-accent-muted); color: var(--color-accent);">声学</span>
+                                </div>
+                                <p class="text-sm line-clamp-2" style="color: var(--color-text-secondary);">基于 Chladni 图形理论的声波可视化参数模拟</p>
+                                <span class="card-flip-hint">点击翻转</span>
+                            </div>
+                            <div class="card-flip-back">
+                                <img src="./assets/covers/cover_11.webp" alt="声波/水纹参数模拟 (克拉尼图形)" onerror="this.style.display='none';this.parentElement.innerHTML='<span style=\'color:var(--color-text-tertiary);font-size:12px;\'>封面加载失败</span>'">
+                                <a class="card-flip-link" href="https://www.xiaohongshu.com/user/profile/5fe76b8e000000000101e0c0" target="_blank" rel="noopener" onclick="event.stopPropagation();">在小红书查看 →</a>
+                            </div>
+                        </div>
+                    </article>
+                    <!-- Card 10 -->
+                    <article class="work-card card-flip group rounded-lg border-l-2" style="background: var(--color-bg-tertiary); border-color: var(--color-accent-dim); border-top: 1px solid var(--color-line); border-right: 1px solid var(--color-line); border-bottom: 1px solid var(--color-line); padding: 0;" onclick="this.classList.toggle('flipped')">
+                        <div class="card-flip-inner">
+                            <div class="card-flip-front p-5">
+                                <h3 class="font-title text-base leading-snug mb-3" style="color: var(--color-text-primary);">浪是什么形态</h3>
+                                <div class="flex flex-wrap gap-2 mb-3">
+                                    <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg text-xs whitespace-nowrap font-mono" style="background: var(--color-accent-muted); color: var(--color-accent);">Grasshopper</span>
+                                    <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg text-xs whitespace-nowrap font-mono" style="background: var(--color-accent-muted); color: var(--color-accent);">有机形态</span>
+                                </div>
+                                <p class="text-sm line-clamp-2" style="color: var(--color-text-secondary);">波浪形态的参数化建模与美学探索</p>
+                                <span class="card-flip-hint">点击翻转</span>
+                            </div>
+                            <div class="card-flip-back">
+                                <img src="./assets/covers/cover_12.webp" alt="浪是什么形态" onerror="this.style.display='none';this.parentElement.innerHTML='<span style=\'color:var(--color-text-tertiary);font-size:12px;\'>封面加载失败</span>'">
+                                <a class="card-flip-link" href="https://www.xiaohongshu.com/user/profile/5fe76b8e000000000101e0c0" target="_blank" rel="noopener" onclick="event.stopPropagation();">在小红书查看 →</a>
+                            </div>
+                        </div>
+                    </article>
+                    <!-- Card 11 -->
+                    <article class="work-card card-flip group rounded-lg border-l-2" style="background: var(--color-bg-tertiary); border-color: var(--color-accent-dim); border-top: 1px solid var(--color-line); border-right: 1px solid var(--color-line); border-bottom: 1px solid var(--color-line); padding: 0;" onclick="this.classList.toggle('flipped')">
+                        <div class="card-flip-inner">
+                            <div class="card-flip-front p-5">
+                                <h3 class="font-title text-base leading-snug mb-3" style="color: var(--color-text-primary);">送你一朵小红花</h3>
+                                <div class="flex flex-wrap gap-2 mb-3">
+                                    <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg text-xs whitespace-nowrap font-mono" style="background: var(--color-accent-muted); color: var(--color-accent);">Grasshopper</span>
+                                    <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg text-xs whitespace-nowrap font-mono" style="background: var(--color-accent-muted); color: var(--color-accent);">花朵生成</span>
+                                </div>
+                                <p class="text-sm line-clamp-2" style="color: var(--color-text-secondary);">算法生成的参数化花朵形态设计</p>
+                                <span class="card-flip-hint">点击翻转</span>
+                            </div>
+                            <div class="card-flip-back">
+                                <img src="./assets/covers/cover_13.webp" alt="送你一朵小红花" onerror="this.style.display='none';this.parentElement.innerHTML='<span style=\'color:var(--color-text-tertiary);font-size:12px;\'>封面加载失败</span>'">
+                                <a class="card-flip-link" href="https://www.xiaohongshu.com/user/profile/5fe76b8e000000000101e0c0" target="_blank" rel="noopener" onclick="event.stopPropagation();">在小红书查看 →</a>
+                            </div>
+                        </div>
+                    </article>
+                    <!-- Card 12 -->
+                    <article class="work-card card-flip group rounded-lg border-l-2" style="background: var(--color-bg-tertiary); border-color: var(--color-accent-dim); border-top: 1px solid var(--color-line); border-right: 1px solid var(--color-line); border-bottom: 1px solid var(--color-line); padding: 0;" onclick="this.classList.toggle('flipped')">
+                        <div class="card-flip-inner">
+                            <div class="card-flip-front p-5">
+                                <h3 class="font-title text-base leading-snug mb-3" style="color: var(--color-text-primary);">六边形转呀转</h3>
+                                <div class="flex flex-wrap gap-2 mb-3">
+                                    <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg text-xs whitespace-nowrap font-mono" style="background: var(--color-accent-muted); color: var(--color-accent);">Grasshopper</span>
+                                    <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg text-xs whitespace-nowrap font-mono" style="background: var(--color-accent-muted); color: var(--color-accent);">几何</span>
+                                </div>
+                                <p class="text-sm line-clamp-2" style="color: var(--color-text-secondary);">六边形基础单元的旋转阵列设计</p>
+                                <span class="card-flip-hint">点击翻转</span>
+                            </div>
+                            <div class="card-flip-back">
+                                <img src="./assets/covers/cover_14.webp" alt="六边形转呀转" onerror="this.style.display='none';this.parentElement.innerHTML='<span style=\'color:var(--color-text-tertiary);font-size:12px;\'>封面加载失败</span>'">
+                                <a class="card-flip-link" href="https://www.xiaohongshu.com/user/profile/5fe76b8e000000000101e0c0" target="_blank" rel="noopener" onclick="event.stopPropagation();">在小红书查看 →</a>
+                            </div>
+                        </div>
+                    </article>
+                    <!-- Card 13 -->
+                    <article class="work-card card-flip group rounded-lg border-l-2" style="background: var(--color-bg-tertiary); border-color: var(--color-accent-dim); border-top: 1px solid var(--color-line); border-right: 1px solid var(--color-line); border-bottom: 1px solid var(--color-line); padding: 0;" onclick="this.classList.toggle('flipped')">
+                        <div class="card-flip-inner">
+                            <div class="card-flip-front p-5">
+                                <h3 class="font-title text-base leading-snug mb-3" style="color: var(--color-text-primary);">Design IN GH: Random Arc</h3>
+                                <div class="flex flex-wrap gap-2 mb-3">
+                                    <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg text-xs whitespace-nowrap font-mono" style="background: var(--color-accent-muted); color: var(--color-accent);">Grasshopper</span>
+                                    <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg text-xs whitespace-nowrap font-mono" style="background: var(--color-accent-muted); color: var(--color-accent);">随机弧线</span>
+                                </div>
+                                <p class="text-sm line-clamp-2" style="color: var(--color-text-secondary);">随机弧线算法生成的抽象图形设计</p>
+                                <span class="card-flip-hint">点击翻转</span>
+                            </div>
+                            <div class="card-flip-back">
+                                <img src="./assets/covers/cover_04.webp" alt="Design IN GH: Random Arc" onerror="this.style.display='none';this.parentElement.innerHTML='<span style=\'color:var(--color-text-tertiary);font-size:12px;\'>封面加载失败</span>'">
+                                <a class="card-flip-link" href="https://www.xiaohongshu.com/user/profile/5fe76b8e000000000101e0c0" target="_blank" rel="noopener" onclick="event.stopPropagation();">在小红书查看 →</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Category: 建筑与场景 -->
+        <section class="px-6 pb-20">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex items-center gap-4 mb-8">
+                    <h2 class="font-title whitespace-nowrap" style="font-size: var(--font-size-title); color: var(--color-text-primary);">建筑与场景</h2>
+                    <div class="flex-1 h-px" style="background: var(--color-line);"></div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <!-- Card 14 -->
+                    <article class="work-card card-flip group rounded-lg border-l-2" style="background: var(--color-bg-tertiary); border-color: var(--color-accent-dim); border-top: 1px solid var(--color-line); border-right: 1px solid var(--color-line); border-bottom: 1px solid var(--color-line); padding: 0;" onclick="this.classList.toggle('flipped')">
+                        <div class="card-flip-inner">
+                            <div class="card-flip-front p-5">
+                                <h3 class="font-title text-base leading-snug mb-3" style="color: var(--color-text-primary);">GH 原生电池场地建模</h3>
+                                <div class="flex flex-wrap gap-2 mb-3">
+                                    <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg text-xs whitespace-nowrap font-mono" style="background: var(--color-accent-muted); color: var(--color-accent);">Grasshopper</span>
+                                    <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg text-xs whitespace-nowrap font-mono" style="background: var(--color-accent-muted); color: var(--color-accent);">建筑</span>
+                                </div>
+                                <p class="text-sm line-clamp-2" style="color: var(--color-text-secondary);">纯 Grasshopper 原生电池实现场地参数化建模</p>
+                                <span class="card-flip-hint">点击翻转</span>
+                            </div>
+                            <div class="card-flip-back">
+                                <img src="./assets/covers/cover_07.webp" alt="GH 原生电池场地建模" onerror="this.style.display='none';this.parentElement.innerHTML='<span style=\'color:var(--color-text-tertiary);font-size:12px;\'>封面加载失败</span>'">
+                                <a class="card-flip-link" href="https://www.xiaohongshu.com/user/profile/5fe76b8e000000000101e0c0" target="_blank" rel="noopener" onclick="event.stopPropagation();">在小红书查看 →</a>
+                            </div>
+                        </div>
+                    </article>
+                    <!-- Card 15 -->
+                    <article class="work-card card-flip group rounded-lg border-l-2" style="background: var(--color-bg-tertiary); border-color: var(--color-accent-dim); border-top: 1px solid var(--color-line); border-right: 1px solid var(--color-line); border-bottom: 1px solid var(--color-line); padding: 0;" onclick="this.classList.toggle('flipped')">
+                        <div class="card-flip-inner">
+                            <div class="card-flip-front p-5">
+                                <h3 class="font-title text-base leading-snug mb-3" style="color: var(--color-text-primary);">我的世界 GH 版</h3>
+                                <div class="flex flex-wrap gap-2 mb-3">
+                                    <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg text-xs whitespace-nowrap font-mono" style="background: var(--color-accent-muted); color: var(--color-accent);">Grasshopper</span>
+                                    <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg text-xs whitespace-nowrap font-mono" style="background: var(--color-accent-muted); color: var(--color-accent);">体素</span>
+                                </div>
+                                <p class="text-sm line-clamp-2" style="color: var(--color-text-secondary);">用 Grasshopper 生成 Minecraft 风格的体素世界</p>
+                                <span class="card-flip-hint">点击翻转</span>
+                            </div>
+                            <div class="card-flip-back">
+                                <img src="./assets/covers/cover_15.webp" alt="我的世界 GH 版" onerror="this.style.display='none';this.parentElement.innerHTML='<span style=\'color:var(--color-text-tertiary);font-size:12px;\'>封面加载失败</span>'">
+                                <a class="card-flip-link" href="https://www.xiaohongshu.com/user/profile/5fe76b8e000000000101e0c0" target="_blank" rel="noopener" onclick="event.stopPropagation();">在小红书查看 →</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer (Works) -->
+        <footer class="border-t px-6 py-8" style="border-color: var(--color-line-subtle);">
+            <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p class="text-sm" style="color: var(--color-text-tertiary);">&copy; 2026 夏云荻</p>
+                <p class="font-mono text-xs" style="color: var(--color-text-tertiary);">Parametric Design Portfolio</p>
+            </div>
+        </footer>
+    </section>
+
+    <!-- ==================== PAGE 3: ABOUT ==================== -->
+    <section id="page-about" class="page-section">
+
+        <!-- Spacer for fixed nav -->
+        <div class="h-16"></div>
+
+        <!-- Bio Section -->
+        <section class="py-16 lg:py-24" style="background-color: var(--color-bg-primary);">
+            <div class="max-w-7xl mx-auto px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-start">
+                    <!-- Left: Name & Title -->
+                    <div>
+                        <h1 class="font-display" style="font-size: var(--font-size-display-xl); color: var(--color-text-primary); line-height: var(--line-height-tight); text-wrap: balance; word-break: keep-all; overflow-wrap: break-word;">夏云荻</h1>
+                        <p class="mt-4 font-caption text-sm" style="color: var(--color-accent); letter-spacing: var(--letter-spacing-widest);">参数化汽车设计师 / Parametric Designer</p>
+                    </div>
+                    <!-- Right: Bio Text -->
+                    <div class="lg:pt-4">
+                        <p class="font-body text-base lg:text-lg" style="color: var(--color-text-secondary); line-height: var(--line-height-relaxed);">建筑学专业出身，211 院校中国矿业大学毕业后进入世界 500 强车企，专注参数化设计与数字化建模。精通 Grasshopper 参数化建模，具备 C# 二次开发和 Python 编程能力，擅长复杂图案纹样的生成式设计与自动化匹配优化。从建筑到汽车，始终用参数化思维构建精确的设计表达。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Work Experience Timeline -->
+        <section class="py-16 lg:py-24" style="background-color: var(--color-bg-secondary);">
+            <div class="max-w-7xl mx-auto px-6 lg:px-8">
+                <h2 class="font-title text-2xl lg:text-3xl mb-16" style="color: var(--color-text-primary); border-bottom: 2px solid var(--color-accent); display: inline-block; padding-bottom: 8px;">工作经历</h2>
+
+                <div class="relative">
+                    <!-- Vertical timeline line -->
+                    <div class="absolute left-0 lg:left-8 top-0 bottom-0 w-px" style="background-color: var(--color-accent);"></div>
+
+                    <!-- Company Block -->
+                    <div class="relative pl-8 lg:pl-20 pb-16">
+                        <!-- Timeline dot -->
+                        <div class="absolute left-0 lg:left-8 -translate-x-1/2 w-3 h-3 rounded-full" style="background-color: var(--color-accent); box-shadow: 0 0 12px var(--color-accent-glow);"></div>
+
+                        <div class="rounded-lg p-6 lg:p-8" style="background-color: var(--color-bg-tertiary);">
+                            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-6">
+                                <h3 class="font-title text-xl lg:text-2xl" style="color: var(--color-text-primary);">比亚迪 · CAS 汽车数模师</h3>
+                                <span class="font-mono text-sm whitespace-nowrap" style="color: var(--color-accent);">2025.08 - 至今</span>
+                            </div>
+
+                            <!-- Project 1: Interior Texture -->
+                            <div class="mb-10">
+                                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+                                    <h4 class="font-title text-base lg:text-lg" style="color: var(--color-text-primary);">内饰零部件数据质感提升</h4>
+                                    <span class="font-mono text-xs whitespace-nowrap" style="color: var(--color-text-tertiary);">2025.09 - 至今</span>
+                                </div>
+                                <p class="font-body text-sm lg:text-base pl-4" style="color: var(--color-text-secondary); line-height: var(--line-height-relaxed); border-left: 2px solid var(--color-accent-muted);">针对内饰零部件防滑纹纹理开展研发，平衡造型设计美感与工程性能要求，以高精度标准完成参数化数据制作。</p>
+                            </div>
+
+                            <!-- Project 2: GH Plugin -->
+                            <div class="mb-10">
+                                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+                                    <h4 class="font-title text-base lg:text-lg" style="color: var(--color-text-primary);">GH 插件开发与算法流程研发</h4>
+                                    <span class="font-mono text-xs whitespace-nowrap" style="color: var(--color-text-tertiary);">2025.09 - 至今</span>
+                                </div>
+                                <ul class="space-y-3 pl-4" style="border-left: 2px solid var(--color-accent-muted);">
+                                    <li class="font-body text-sm lg:text-base" style="color: var(--color-text-secondary); line-height: var(--line-height-relaxed);">
+                                        <span class="inline-block w-1.5 h-1.5 rounded-full mr-3 shrink-0 mt-2" style="background-color: var(--color-accent);"></span>扬声器纹理设计研发：搭建参数快速迭代方案，建立参数关联模型，将单次参数调整验证周期大幅缩短
+                                    </li>
+                                    <li class="font-body text-sm lg:text-base" style="color: var(--color-text-secondary); line-height: var(--line-height-relaxed);">
+                                        <span class="inline-block w-1.5 h-1.5 rounded-full mr-3 shrink-0 mt-2" style="background-color: var(--color-accent);"></span>研发标准化纹理，实现全参数化、全自动化匹配 CAS 面算法，实现一键匹配网罩面
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <!-- Project 3: Exterior Grille -->
+                            <div class="mb-10">
+                                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+                                    <h4 class="font-title text-base lg:text-lg" style="color: var(--color-text-primary);">外饰格栅与车标参数化建模</h4>
+                                    <span class="font-mono text-xs whitespace-nowrap" style="color: var(--color-text-tertiary);">2025.09 - 至今</span>
+                                </div>
+                                <ul class="space-y-3 pl-4" style="border-left: 2px solid var(--color-accent-muted);">
+                                    <li class="font-body text-sm lg:text-base" style="color: var(--color-text-secondary); line-height: var(--line-height-relaxed);">
+                                        <span class="inline-block w-1.5 h-1.5 rounded-full mr-3 shrink-0 mt-2" style="background-color: var(--color-accent);"></span>精准完成外饰格栅造型排布，分析造型美学与空气动力学
+                                    </li>
+                                    <li class="font-body text-sm lg:text-base" style="color: var(--color-text-secondary); line-height: var(--line-height-relaxed);">
+                                        <span class="inline-block w-1.5 h-1.5 rounded-full mr-3 shrink-0 mt-2" style="background-color: var(--color-accent);"></span>开展格栅光影效果可视化分析（GH 模拟人眼视角）
+                                    </li>
+                                    <li class="font-body text-sm lg:text-base" style="color: var(--color-text-secondary); line-height: var(--line-height-relaxed);">
+                                        <span class="inline-block w-1.5 h-1.5 rounded-full mr-3 shrink-0 mt-2" style="background-color: var(--color-accent);"></span>制作车标参数化纹理模型，输出包含完整参数化逻辑的数字模型
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <!-- Project 4: CMF -->
+                            <div>
+                                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+                                    <h4 class="font-title text-base lg:text-lg" style="color: var(--color-text-primary);">CMF 参数数据制作</h4>
+                                    <span class="font-mono text-xs whitespace-nowrap" style="color: var(--color-text-tertiary);">2025.08 - 至今</span>
+                                </div>
+                                <ul class="space-y-3 pl-4" style="border-left: 2px solid var(--color-accent-muted);">
+                                    <li class="font-body text-sm lg:text-base" style="color: var(--color-text-secondary); line-height: var(--line-height-relaxed);">
+                                        <span class="inline-block w-1.5 h-1.5 rounded-full mr-3 shrink-0 mt-2" style="background-color: var(--color-accent);"></span>座椅绗缝打孔（开发自适应打孔算法）
+                                    </li>
+                                    <li class="font-body text-sm lg:text-base" style="color: var(--color-text-secondary); line-height: var(--line-height-relaxed);">
+                                        <span class="inline-block w-1.5 h-1.5 rounded-full mr-3 shrink-0 mt-2" style="background-color: var(--color-accent);"></span>内饰软表面、装饰条参数数据建模（基于 C# 开发随机点阵算法）
+                                    </li>
+                                </ul>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Education Section -->
+        <section class="py-16 lg:py-24" style="background-color: var(--color-bg-primary);">
+            <div class="max-w-7xl mx-auto px-6 lg:px-8">
+                <h2 class="font-title text-2xl lg:text-3xl mb-12" style="color: var(--color-text-primary); border-bottom: 2px solid var(--color-accent); display: inline-block; padding-bottom: 8px;">教育背景</h2>
+
+                <div class="rounded-lg p-6 lg:p-8" style="background-color: var(--color-bg-tertiary);">
+                    <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+                        <div>
+                            <h3 class="font-title text-xl lg:text-2xl" style="color: var(--color-text-primary);">中国矿业大学</h3>
+                            <p class="mt-2 font-body text-sm" style="color: var(--color-accent);">211 / 双一流</p>
+                        </div>
+                        <div class="text-left sm:text-right shrink-0">
+                            <p class="font-body text-sm" style="color: var(--color-text-secondary);">本科 / 建筑学</p>
+                            <p class="font-mono text-xs mt-1" style="color: var(--color-text-tertiary);">2020.09 - 2025.06</p>
+                        </div>
+                    </div>
+                    <p class="mt-4 font-body text-sm lg:text-base" style="color: var(--color-text-secondary); line-height: var(--line-height-relaxed);">课程设计成绩优异，注重形式秩序与逻辑表达</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tech Stack Section -->
+        <section class="py-16 lg:py-24" style="background-color: var(--color-bg-secondary);">
+            <div class="max-w-7xl mx-auto px-6 lg:px-8">
+                <h2 class="font-title text-2xl lg:text-3xl mb-12" style="color: var(--color-text-primary); border-bottom: 2px solid var(--color-accent); display: inline-block; padding-bottom: 8px;">技术栈</h2>
+
+                <div class="flex flex-wrap gap-3">
+                    <span class="inline-flex items-center justify-center whitespace-nowrap px-4 py-2 rounded-lg font-body text-sm" style="background-color: var(--color-bg-tertiary); border: 1px solid var(--color-accent-muted); color: var(--color-accent);">Grasshopper</span>
+                    <span class="inline-flex items-center justify-center whitespace-nowrap px-4 py-2 rounded-lg font-body text-sm" style="background-color: var(--color-bg-tertiary); border: 1px solid var(--color-accent-muted); color: var(--color-accent);">Rhino</span>
+                    <span class="inline-flex items-center justify-center whitespace-nowrap px-4 py-2 rounded-lg font-body text-sm" style="background-color: var(--color-bg-tertiary); border: 1px solid var(--color-accent-muted); color: var(--color-accent);">C#</span>
+                    <span class="inline-flex items-center justify-center whitespace-nowrap px-4 py-2 rounded-lg font-body text-sm" style="background-color: var(--color-bg-tertiary); border: 1px solid var(--color-accent-muted); color: var(--color-accent);">Python</span>
+                    <span class="inline-flex items-center justify-center whitespace-nowrap px-4 py-2 rounded-lg font-body text-sm" style="background-color: var(--color-bg-tertiary); border: 1px solid var(--color-accent-muted); color: var(--color-accent);">Rhinocommon API</span>
+                    <span class="inline-flex items-center justify-center whitespace-nowrap px-4 py-2 rounded-lg font-body text-sm" style="background-color: var(--color-bg-tertiary); border: 1px solid var(--color-accent-muted); color: var(--color-accent);">CAD</span>
+                    <span class="inline-flex items-center justify-center whitespace-nowrap px-4 py-2 rounded-lg font-body text-sm" style="background-color: var(--color-bg-tertiary); border: 1px solid var(--color-accent-muted); color: var(--color-accent);">SketchUp</span>
+                    <span class="inline-flex items-center justify-center whitespace-nowrap px-4 py-2 rounded-lg font-body text-sm" style="background-color: var(--color-bg-tertiary); border: 1px solid var(--color-accent-muted); color: var(--color-accent);">PS</span>
+                    <span class="inline-flex items-center justify-center whitespace-nowrap px-4 py-2 rounded-lg font-body text-sm" style="background-color: var(--color-bg-tertiary); border: 1px solid var(--color-accent-muted); color: var(--color-accent);">AI</span>
+                    <span class="inline-flex items-center justify-center whitespace-nowrap px-4 py-2 rounded-lg font-body text-sm" style="background-color: var(--color-bg-tertiary); border: 1px solid var(--color-accent-muted); color: var(--color-accent);">Alias</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer (About) -->
+        <footer class="py-12 border-t" style="border-color: var(--color-line-subtle); background-color: var(--color-bg-primary);">
+            <div class="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p class="font-body text-sm" style="color: var(--color-text-tertiary);">&copy; 2026 夏云荻</p>
+                <div class="flex items-center gap-6">
+                    <a class="font-body text-sm cursor-pointer" style="color: var(--color-text-tertiary);" onclick="navigateTo('home')">首页</a>
+                    <a class="font-body text-sm cursor-pointer" style="color: var(--color-text-tertiary);" onclick="navigateTo('works')">作品</a>
+                    <a class="font-body text-sm cursor-pointer" style="color: var(--color-text-secondary);">关于我</a>
+                    <a class="font-body text-sm cursor-pointer" style="color: var(--color-text-tertiary);" onclick="navigateTo('contact')">联系</a>
+                </div>
+            </div>
+        </footer>
+    </section>
+
+    <!-- ==================== PAGE 4: CONTACT ==================== -->
+    <section id="page-contact" class="page-section">
+
+        <!-- Contact Section -->
+        <section class="relative flex items-center justify-center" style="min-height: 100vh; padding-top: 64px;">
+
+            <!-- Geometric Decorations -->
+            <div class="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+                <!-- Top-left corner accent lines -->
+                <div class="absolute top-12 left-8" style="width: 80px; height: 80px;">
+                    <div class="absolute top-0 left-0 w-full" style="height: 1px; background: var(--color-line);"></div>
+                    <div class="absolute top-0 left-0 h-full" style="width: 1px; background: var(--color-line);"></div>
+                    <div class="absolute top-2 left-2 w-1.5 h-1.5" style="background: var(--color-accent);"></div>
+                </div>
+                <!-- Top-right corner accent lines -->
+                <div class="absolute top-12 right-8" style="width: 80px; height: 80px;">
+                    <div class="absolute top-0 right-0 w-full" style="height: 1px; background: var(--color-line);"></div>
+                    <div class="absolute top-0 right-0 h-full" style="width: 1px; background: var(--color-line);"></div>
+                    <div class="absolute top-2 right-2 w-1.5 h-1.5" style="background: var(--color-accent);"></div>
+                </div>
+                <!-- Bottom-left corner accent lines -->
+                <div class="absolute bottom-12 left-8" style="width: 80px; height: 80px;">
+                    <div class="absolute bottom-0 left-0 w-full" style="height: 1px; background: var(--color-line);"></div>
+                    <div class="absolute bottom-0 left-0 h-full" style="width: 1px; background: var(--color-line);"></div>
+                    <div class="absolute bottom-2 left-2 w-1.5 h-1.5" style="background: var(--color-accent);"></div>
+                </div>
+                <!-- Bottom-right corner accent lines -->
+                <div class="absolute bottom-12 right-8" style="width: 80px; height: 80px;">
+                    <div class="absolute bottom-0 right-0 w-full" style="height: 1px; background: var(--color-line);"></div>
+                    <div class="absolute bottom-0 right-0 h-full" style="width: 1px; background: var(--color-line);"></div>
+                    <div class="absolute bottom-2 right-2 w-1.5 h-1.5" style="background: var(--color-accent);"></div>
+                </div>
+                <!-- Subtle grid pattern overlay -->
+                <div class="absolute inset-0 opacity-[0.03]" style="background-image: linear-gradient(var(--color-accent) 1px, transparent 1px), linear-gradient(90deg, var(--color-accent) 1px, transparent 1px); background-size: 60px 60px;"></div>
+                <!-- Decorative parametric dots -->
+                <div class="absolute" style="top: 25%; left: 15%; width: 4px; height: 4px; background: var(--color-accent); opacity: 0.2;"></div>
+                <div class="absolute" style="top: 35%; left: 12%; width: 3px; height: 3px; background: var(--color-accent); opacity: 0.15;"></div>
+                <div class="absolute" style="top: 70%; right: 18%; width: 4px; height: 4px; background: var(--color-accent); opacity: 0.2;"></div>
+                <div class="absolute" style="top: 20%; right: 22%; width: 3px; height: 3px; background: var(--color-accent); opacity: 0.15;"></div>
+                <div class="absolute" style="top: 60%; left: 20%; width: 2px; height: 2px; background: var(--color-accent); opacity: 0.1;"></div>
+                <div class="absolute" style="top: 80%; right: 25%; width: 3px; height: 3px; background: var(--color-accent); opacity: 0.12;"></div>
+            </div>
+
+            <!-- Main Contact Card -->
+            <div class="relative z-10 w-full max-w-[600px] mx-auto px-6 py-12">
+                <!-- Page Title -->
+                <div class="text-center mb-10">
+                    <h1 class="font-display mb-3" style="font-size: var(--font-size-display); color: var(--color-text-primary); text-wrap: balance; word-break: keep-all; overflow-wrap: break-word;">
+                        联系我 / GET IN TOUCH
+                    </h1>
+                    <p class="font-body" style="font-size: var(--font-size-subtitle); color: var(--color-text-secondary);">
+                        期待与你的合作交流
+                    </p>
+                </div>
+
+                <!-- Contact Info Card -->
+                <div class="p-6 sm:p-8" style="background: var(--color-bg-tertiary); border: 1px solid var(--color-line); border-radius: var(--radius-md);">
+                    <!-- Phone -->
+                    <div class="flex items-center gap-4 py-4" style="border-bottom: 1px solid var(--color-line-subtle);">
+                        <div class="shrink-0 flex items-center justify-center" style="width: 40px; height: 40px; background: var(--color-accent-muted); border-radius: var(--radius-sm);">
+                            <i data-lucide="phone" style="width: 18px; height: 18px; color: var(--color-accent);"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="font-caption mb-1" style="font-size: var(--font-size-caption); color: var(--color-text-tertiary);">电话 / PHONE</p>
+                            <p class="font-body truncate" style="font-size: var(--font-size-body); color: var(--color-text-primary);">15681180099</p>
+                        </div>
+                    </div>
+                    <!-- Email -->
+                    <div class="flex items-center gap-4 py-4" style="border-bottom: 1px solid var(--color-line-subtle);">
+                        <div class="shrink-0 flex items-center justify-center" style="width: 40px; height: 40px; background: var(--color-accent-muted); border-radius: var(--radius-sm);">
+                            <i data-lucide="mail" style="width: 18px; height: 18px; color: var(--color-accent);"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="font-caption mb-1" style="font-size: var(--font-size-caption); color: var(--color-text-tertiary);">邮箱 / EMAIL</p>
+                            <p class="font-body truncate" style="font-size: var(--font-size-body); color: var(--color-text-primary);">953130582@qq.com</p>
+                        </div>
+                    </div>
+                    <!-- Xiaohongshu -->
+                    <div class="flex items-center gap-4 py-4" style="border-bottom: 1px solid var(--color-line-subtle);">
+                        <div class="shrink-0 flex items-center justify-center" style="width: 40px; height: 40px; background: var(--color-accent-muted); border-radius: var(--radius-sm);">
+                            <i data-lucide="bookmark" style="width: 18px; height: 18px; color: var(--color-accent);"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="font-caption mb-1" style="font-size: var(--font-size-caption); color: var(--color-text-tertiary);">小红书 / XIAOHONGSHU</p>
+                            <a href="#" class="ext-link font-body truncate inline-flex items-center gap-1 transition-colors duration-300" style="font-size: var(--font-size-body); color: var(--color-text-primary); text-decoration: none;">
+                                绝杀球给我
+                                <i data-lucide="external-link" style="width: 14px; height: 14px; color: var(--color-text-tertiary);"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <!-- Location -->
+                    <div class="flex items-center gap-4 py-4">
+                        <div class="shrink-0 flex items-center justify-center" style="width: 40px; height: 40px; background: var(--color-accent-muted); border-radius: var(--radius-sm);">
+                            <i data-lucide="map-pin" style="width: 18px; height: 18px; color: var(--color-accent);"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="font-caption mb-1" style="font-size: var(--font-size-caption); color: var(--color-text-tertiary);">所在地 / LOCATION</p>
+                            <p class="font-body truncate" style="font-size: var(--font-size-body); color: var(--color-text-primary);">广东</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Message Form Card -->
+                <div class="mt-6 p-6 sm:p-8" style="background: var(--color-bg-tertiary); border: 1px solid var(--color-line); border-top: 1px solid var(--color-accent); border-radius: var(--radius-md);">
+                    <h2 class="font-title mb-6" style="font-size: var(--font-size-title); color: var(--color-text-primary);">
+                        留言 / SEND A MESSAGE
+                    </h2>
+                    <form onsubmit="return false;" class="flex flex-col gap-5">
+                        <!-- Name -->
+                        <div>
+                            <label class="font-caption block mb-2" style="font-size: var(--font-size-caption); color: var(--color-text-tertiary);" for="contact-name">姓名 / NAME</label>
+                            <input type="text" id="contact-name" placeholder="请输入您的姓名" class="form-input w-full px-4 py-3 font-body outline-none transition-colors duration-300" style="font-size: var(--font-size-body); background: var(--color-bg-secondary); border: 1px solid var(--color-line); border-radius: var(--radius-sm); color: var(--color-text-primary);">
+                        </div>
+                        <!-- Email -->
+                        <div>
+                            <label class="font-caption block mb-2" style="font-size: var(--font-size-caption); color: var(--color-text-tertiary);" for="contact-email">邮箱 / EMAIL</label>
+                            <input type="email" id="contact-email" placeholder="请输入您的邮箱" class="form-input w-full px-4 py-3 font-body outline-none transition-colors duration-300" style="font-size: var(--font-size-body); background: var(--color-bg-secondary); border: 1px solid var(--color-line); border-radius: var(--radius-sm); color: var(--color-text-primary);">
+                        </div>
+                        <!-- Message -->
+                        <div>
+                            <label class="font-caption block mb-2" style="font-size: var(--font-size-caption); color: var(--color-text-tertiary);" for="contact-message">留言 / MESSAGE</label>
+                            <textarea id="contact-message" rows="5" placeholder="请输入您的留言内容..." class="form-input w-full px-4 py-3 font-body outline-none resize-none transition-colors duration-300" style="font-size: var(--font-size-body); background: var(--color-bg-secondary); border: 1px solid var(--color-line); border-radius: var(--radius-sm); color: var(--color-text-primary);"></textarea>
+                        </div>
+                        <!-- Submit Button -->
+                        <button type="submit" class="submit-btn self-start px-8 py-3 font-title transition-all duration-300" style="font-size: var(--font-size-body); background: var(--color-accent); color: var(--color-text-inverse); border: none; border-radius: var(--radius-sm); cursor: pointer;">
+                            发送消息
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer (Contact) -->
+        <footer class="w-full py-6" style="border-top: 1px solid var(--color-line-subtle);">
+            <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p class="font-body" style="font-size: var(--font-size-caption); color: var(--color-text-tertiary);">
+                    &copy; 2026 夏云荻
+                </p>
+                <p class="font-mono" style="font-size: var(--font-size-caption); color: var(--color-text-tertiary);">
+                    Parametric Design Portfolio
+                </p>
+            </div>
+        </footer>
+    </section>
+
+    <!-- ==================== NAVIGATION LOGIC ==================== -->
+    <script>
+    function navigateTo(pageName) {
+        // Hide all page sections
+        document.querySelectorAll('.page-section').forEach(function(section) {
+            section.classList.remove('active');
+        });
+
+        // Show target page section
+        var target = document.getElementById('page-' + pageName);
+        if (target) {
+            target.classList.add('active');
+        }
+
+        // Update nav link active states
+        document.querySelectorAll('.nav-link').forEach(function(link) {
+            link.classList.remove('active');
+            if (link.getAttribute('data-page') === pageName) {
+                link.classList.add('active');
+            }
+        });
+
+        // Smooth scroll to top
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        // Re-initialize lucide icons (for dynamically shown content)
+        if (typeof lucide !== 'undefined') {
+            lucide.createIcons();
+        }
+    }
+
+    // Handle browser back/forward navigation
+    (function() {
+        var pageMap = {
+            'home': 1,
+            'works': 2,
+            'about': 3,
+            'contact': 4
+        };
+
+        // On page load, check hash
+        function checkHash() {
+            var hash = window.location.hash.replace('#', '');
+            if (hash && pageMap[hash]) {
+                navigateTo(hash);
+            }
+        }
+
+        window.addEventListener('hashchange', function() {
+            checkHash();
+        });
+
+        // Initial check after a short delay to ensure DOM is ready
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', function() {
+                checkHash();
+                lucide.createIcons();
+            });
+        } else {
+            checkHash();
+            lucide.createIcons();
+        }
+    })();
+    </script>
+
+</body>
+</html>

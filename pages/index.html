@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>夏云荻 | Parametric Designer</title>
+    <style id="theme-vars">
+/* === Brand Design Tokens: Parametric Portfolio (Dark Tech) === */
+:root {
+  /* --- Color System --- */
+  --color-bg-primary: #0a0a0f;
+  --color-bg-secondary: #111118;
+  --color-bg-tertiary: #1a1a24;
+  --color-bg-elevated: #222230;
+  --color-surface: #2a2a3a;
+  --color-surface-hover: #33334a;
+
+  --color-text-primary: #f0f0f5;
+  --color-text-secondary: #a0a0b8;
+  --color-text-tertiary: #6b6b85;
+  --color-text-inverse: #0a0a0f;
+
+  --color-accent: #00e5a0;
+  --color-accent-dim: #00b87f;
+  --color-accent-muted: rgba(0, 229, 160, 0.15);
+  --color-accent-glow: rgba(0, 229, 160, 0.3);
+
+  --color-line: #2a2a3a;
+  --color-line-subtle: #1e1e2a;
+
+  --state-success: #00e5a0;
+  --state-warning: #f5a623;
+  --state-error: #ff4757;
+  --state-info: #4fc3f7;
+
+  /* --- Typography --- */
+  --font-display: 'Space Grotesk', 'Noto Sans SC', system-ui, sans-serif;
+  --font-body: 'Noto Sans SC', 'Space Grotesk', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+
+  --font-size-display-xl: clamp(2.5rem, 6vw, 4.5rem);
+  --font-size-display: clamp(2rem, 4vw, 3rem);
+  --font-size-title: clamp(1.5rem, 2.5vw, 2rem);
+  --font-size-subtitle: clamp(1.125rem, 1.5vw, 1.375rem);
+  --font-size-body: 1rem;
+  --font-size-body-sm: 0.875rem;
+  --font-size-caption: 0.75rem;
+
+  --line-height-tight: 1.15;
+  --line-height-normal: 1.6;
+  --line-height-relaxed: 1.8;
+
+  --font-weight-display: 700;
+  --font-weight-title: 600;
+  --font-weight-body: 400;
+  --font-weight-caption: 300;
+
+  --letter-spacing-tight: -0.03em;
+  --letter-spacing-normal: 0;
+  --letter-spacing-wide: 0.08em;
+  --letter-spacing-widest: 0.15em;
+
+  /* --- Spacing --- */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+  --space-4xl: 96px;
+  --space-5xl: 128px;
+
+  /* --- Shape --- */
+  --radius-sm: 2px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  /* --- Surface & Depth --- */
+  --surface-bg-01: var(--color-bg-primary);
+  --surface-bg-02: var(--color-bg-secondary);
+  --surface-bg-03: var(--color-bg-tertiary);
+  --surface-text-01: var(--color-text-primary);
+  --surface-text-02: var(--color-text-secondary);
+
+  /* --- Animation --- */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 300ms;
+  --duration-slow: 500ms;
+}
+
+/* === Typography Classes === */
+.font-display {
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-display);
+  letter-spacing: var(--letter-spacing-tight);
+  line-height: var(--line-height-tight);
+}
+
+.font-title {
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-title);
+  letter-spacing: var(--letter-spacing-tight);
+  line-height: var(--line-height-tight);
+}
+
+.font-body {
+  font-family: var(--font-body);
+  font-weight: var(--font-weight-body);
+  line-height: var(--line-height-normal);
+}
+
+.font-caption {
+  font-family: var(--font-body);
+  font-weight: var(--font-weight-caption);
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+  letter-spacing: var(--letter-spacing-wide);
+}
+
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-accent: var(--color-accent);
+  }
+  @layer base {
+    body { background: var(--color-bg-primary); color: var(--color-text-primary); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
+    </style>
+    <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      [data-icon] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        background-color: currentColor;
+      }
+    </style>
+</head>
+<body class="min-h-screen font-sans antialiased">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <main>
+        <!-- Navigation -->
+        <nav class="fixed top-0 left-0 w-full z-50" style="background: var(--color-bg-primary); border-bottom: 1px solid var(--color-line-subtle);">
+            <div class="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
+                <a href="index.html" class="font-display text-lg whitespace-nowrap" style="color: var(--color-text-primary); font-size: var(--font-size-title);">夏云荻</a>
+                <div class="flex items-center gap-6">
+                    <a href="index.html" class="font-body text-sm whitespace-nowrap" style="color: var(--color-accent); border-bottom: 1px solid var(--color-accent); padding-bottom: 2px;">首页</a>
+                    <a href="works.html" class="font-body text-sm whitespace-nowrap" data-dom-id="nav-works" style="color: var(--color-text-secondary); transition: color var(--duration-fast) var(--ease-out-expo);">作品展示</a>
+                    <a href="about.html" class="font-body text-sm whitespace-nowrap" data-dom-id="nav-about" style="color: var(--color-text-secondary); transition: color var(--duration-fast) var(--ease-out-expo);">关于我</a>
+                    <a href="contact.html" class="font-body text-sm whitespace-nowrap" data-dom-id="nav-contact" style="color: var(--color-text-secondary); transition: color var(--duration-fast) var(--ease-out-expo);">联系方式</a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="relative flex items-center min-h-screen" style="background: var(--color-bg-primary); padding-top: 80px;">
+            <!-- Grid Pattern Background -->
+            <div class="absolute inset-0 opacity-10" style="background-image: linear-gradient(var(--color-line) 1px, transparent 1px), linear-gradient(90deg, var(--color-line) 1px, transparent 1px); background-size: 60px 60px;"></div>
+
+            <div class="relative max-w-7xl mx-auto px-6 w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- Left: Text Content -->
+                <div class="flex flex-col gap-6">
+                    <h1 class="font-display" style="font-size: var(--font-size-display-xl); color: var(--color-text-primary); text-wrap: balance; word-break: keep-all; overflow-wrap: break-word; letter-spacing: var(--letter-spacing-widest);">PARAMETRIC DESIGNER</h1>
+                    <p class="font-display" style="font-size: var(--font-size-subtitle); color: var(--color-text-secondary);">参数化汽车设计师</p>
+                    <p class="font-body" style="font-size: var(--font-size-body); color: var(--color-text-tertiary); max-width: 480px;">用算法与参数构建精确的设计世界 · Grasshopper / C# / Python</p>
+                    <div class="flex items-center gap-4 mt-4">
+                        <a href="works.html" data-dom-id="cta-works" class="inline-flex items-center justify-center whitespace-nowrap font-body text-sm px-6 py-3 rounded-lg" style="background: var(--color-accent); color: var(--color-text-inverse); border: 1px solid var(--color-accent); transition: background var(--duration-fast) var(--ease-out-expo);">查看作品</a>
+                        <a href="about.html" class="inline-flex items-center justify-center whitespace-nowrap font-body text-sm px-6 py-3 rounded-lg" style="background: transparent; color: var(--color-text-secondary); border: 1px solid var(--color-line); transition: border-color var(--duration-fast) var(--ease-out-expo);">了解更多</a>
+                    </div>
+                </div>
+
+                <!-- Right: Hero Image -->
+                <div class="relative">
+                    <div class="relative overflow-hidden rounded-lg" style="border: 1px solid var(--color-line);">
+                        <img src="../assets/hero-parametric.jpg" alt="Parametric Design Visualization" class="w-full h-auto object-cover" style="max-height: 520px;">
+                        <!-- Green Glow Overlay -->
+                        <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(135deg, transparent 40%, var(--color-accent-glow) 100%);"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Works Section -->
+        <section style="background: var(--color-bg-secondary); padding: var(--space-4xl) 0;">
+            <div class="max-w-7xl mx-auto px-6">
+                <h2 class="font-display mb-2" style="font-size: var(--font-size-display); color: var(--color-text-primary); text-wrap: balance; word-break: keep-all; overflow-wrap: break-word;">精选作品</h2>
+                <p class="font-body mb-10" style="font-size: var(--font-size-body-sm); color: var(--color-text-tertiary);">基于参数化思维的设计与开发实践</p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Card 1: GH Plugin Dev -->
+                    <article class="group flex flex-col rounded-lg overflow-hidden" style="background: var(--color-bg-tertiary); border: 1px solid var(--color-line); transition: border-color var(--duration-fast) var(--ease-out-expo);">
+                        <div class="p-5 flex flex-col gap-3 flex-1 min-w-0">
+                            <h3 class="font-title text-base truncate" style="color: var(--color-text-primary);">GH 插件开发</h3>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="inline-flex items-center justify-center whitespace-nowrap font-mono text-xs px-2 py-0.5 rounded-md" style="background: var(--color-accent-muted); color: var(--color-accent);">Grasshopper</span>
+                                <span class="inline-flex items-center justify-center whitespace-nowrap font-mono text-xs px-2 py-0.5 rounded-md" style="background: var(--color-accent-muted); color: var(--color-accent);">C#</span>
+                            </div>
+                            <p class="font-body text-sm line-clamp-3" style="color: var(--color-text-secondary);">C# 二次开发 Grasshopper 插件，实现参数化设计工作流的自动化与效率提升</p>
+                        </div>
+                    </article>
+
+                    <!-- Card 2: Random Dot Matrix -->
+                    <article class="group flex flex-col rounded-lg overflow-hidden" style="background: var(--color-bg-tertiary); border: 1px solid var(--color-line); transition: border-color var(--duration-fast) var(--ease-out-expo);">
+                        <div class="p-5 flex flex-col gap-3 flex-1 min-w-0">
+                            <h3 class="font-title text-base truncate" style="color: var(--color-text-primary);">随机点阵算法</h3>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="inline-flex items-center justify-center whitespace-nowrap font-mono text-xs px-2 py-0.5 rounded-md" style="background: var(--color-accent-muted); color: var(--color-accent);">C#</span>
+                                <span class="inline-flex items-center justify-center whitespace-nowrap font-mono text-xs px-2 py-0.5 rounded-md" style="background: var(--color-accent-muted); color: var(--color-accent);">Rhino</span>
+                            </div>
+                            <p class="font-body text-sm line-clamp-3" style="color: var(--color-text-secondary);">基于 C# 的参数化点阵生成算法，探索随机性与秩序之间的视觉表达</p>
+                        </div>
+                    </article>
+
+                    <!-- Card 3: Chladni Pattern -->
+                    <article class="group flex flex-col rounded-lg overflow-hidden" style="background: var(--color-bg-tertiary); border: 1px solid var(--color-line); transition: border-color var(--duration-fast) var(--ease-out-expo);">
+                        <div class="p-5 flex flex-col gap-3 flex-1 min-w-0">
+                            <h3 class="font-title text-base truncate" style="color: var(--color-text-primary);">克拉尼图形模拟</h3>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="inline-flex items-center justify-center whitespace-nowrap font-mono text-xs px-2 py-0.5 rounded-md" style="background: var(--color-accent-muted); color: var(--color-accent);">Grasshopper</span>
+                                <span class="inline-flex items-center justify-center whitespace-nowrap font-mono text-xs px-2 py-0.5 rounded-md" style="background: var(--color-accent-muted); color: var(--color-accent);">C#</span>
+                            </div>
+                            <p class="font-body text-sm line-clamp-3" style="color: var(--color-text-secondary);">声波与水纹参数化模拟，将物理振动转化为几何图案的视觉语言</p>
+                        </div>
+                    </article>
+
+                    <!-- Card 4: Parametric Texture Matching -->
+                    <article class="group flex flex-col rounded-lg overflow-hidden" style="background: var(--color-bg-tertiary); border: 1px solid var(--color-line); transition: border-color var(--duration-fast) var(--ease-out-expo);">
+                        <div class="p-5 flex flex-col gap-3 flex-1 min-w-0">
+                            <h3 class="font-title text-base truncate" style="color: var(--color-text-primary);">全参数化纹理匹配</h3>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="inline-flex items-center justify-center whitespace-nowrap font-mono text-xs px-2 py-0.5 rounded-md" style="background: var(--color-accent-muted); color: var(--color-accent);">Grasshopper</span>
+                                <span class="inline-flex items-center justify-center whitespace-nowrap font-mono text-xs px-2 py-0.5 rounded-md" style="background: var(--color-accent-muted); color: var(--color-accent);">Rhino</span>
+                            </div>
+                            <p class="font-body text-sm line-clamp-3" style="color: var(--color-text-secondary);">扬声器纹理标准化研发，建立全参数化纹理匹配的设计规范体系</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Overview Section -->
+        <section style="background: var(--color-bg-primary); padding: var(--space-4xl) 0;">
+            <div class="max-w-7xl mx-auto px-6">
+                <h2 class="font-display mb-2" style="font-size: var(--font-size-display); color: var(--color-text-primary); text-wrap: balance; word-break: keep-all; overflow-wrap: break-word;">核心技能</h2>
+                <p class="font-body mb-10" style="font-size: var(--font-size-body-sm); color: var(--color-text-tertiary);">工具与技术的掌握程度</p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                    <!-- Skill 1 -->
+                    <div class="flex flex-col gap-2 rounded-lg p-4" style="background: var(--color-bg-tertiary); border: 1px solid var(--color-line);">
+                        <div class="flex items-center justify-between min-w-0">
+                            <span class="font-title text-sm truncate" style="color: var(--color-text-primary);">Grasshopper</span>
+                            <span class="shrink-0 font-mono text-xs" style="color: var(--color-accent);">精通</span>
+                        </div>
+                        <span class="font-body text-xs" style="color: var(--color-text-tertiary);">参数化建模</span>
+                        <div class="w-full rounded-full overflow-hidden" style="height: 3px; background: var(--color-line);">
+                            <div class="h-full rounded-full" style="width: 95%; background: var(--color-accent);"></div>
+                        </div>
+                    </div>
+
+                    <!-- Skill 2 -->
+                    <div class="flex flex-col gap-2 rounded-lg p-4" style="background: var(--color-bg-tertiary); border: 1px solid var(--color-line);">
+                        <div class="flex items-center justify-between min-w-0">
+                            <span class="font-title text-sm truncate" style="color: var(--color-text-primary);">C# / Rhinocommon</span>
+                            <span class="shrink-0 font-mono text-xs" style="color: var(--color-accent);">熟练</span>
+                        </div>
+                        <span class="font-body text-xs" style="color: var(--color-text-tertiary);">插件开发</span>
+                        <div class="w-full rounded-full overflow-hidden" style="height: 3px; background: var(--color-line);">
+                            <div class="h-full rounded-full" style="width: 80%; background: var(--color-accent);"></div>
+                        </div>
+                    </div>
+
+                    <!-- Skill 3 -->
+                    <div class="flex flex-col gap-2 rounded-lg p-4" style="background: var(--color-bg-tertiary); border: 1px solid var(--color-line);">
+                        <div class="flex items-center justify-between min-w-0">
+                            <span class="font-title text-sm truncate" style="color: var(--color-text-primary);">Python</span>
+                            <span class="shrink-0 font-mono text-xs" style="color: var(--color-accent);">中级</span>
+                        </div>
+                        <span class="font-body text-xs" style="color: var(--color-text-tertiary);">编程开发</span>
+                        <div class="w-full rounded-full overflow-hidden" style="height: 3px; background: var(--color-line);">
+                            <div class="h-full rounded-full" style="width: 60%; background: var(--color-accent);"></div>
+                        </div>
+                    </div>
+
+                    <!-- Skill 4 -->
+                    <div class="flex flex-col gap-2 rounded-lg p-4" style="background: var(--color-bg-tertiary); border: 1px solid var(--color-line);">
+                        <div class="flex items-center justify-between min-w-0">
+                            <span class="font-title text-sm truncate" style="color: var(--color-text-primary);">Rhino 3D</span>
+                            <span class="shrink-0 font-mono text-xs" style="color: var(--color-accent);">精通</span>
+                        </div>
+                        <span class="font-body text-xs" style="color: var(--color-text-tertiary);">三维建模</span>
+                        <div class="w-full rounded-full overflow-hidden" style="height: 3px; background: var(--color-line);">
+                            <div class="h-full rounded-full" style="width: 90%; background: var(--color-accent);"></div>
+                        </div>
+                    </div>
+
+                    <!-- Skill 5 -->
+                    <div class="flex flex-col gap-2 rounded-lg p-4" style="background: var(--color-bg-tertiary); border: 1px solid var(--color-line);">
+                        <div class="flex items-center justify-between min-w-0">
+                            <span class="font-title text-sm truncate" style="color: var(--color-text-primary);">CAD / PS / AI</span>
+                            <span class="shrink-0 font-mono text-xs" style="color: var(--color-accent);">熟练</span>
+                        </div>
+                        <span class="font-body text-xs" style="color: var(--color-text-tertiary);">辅助设计</span>
+                        <div class="w-full rounded-full overflow-hidden" style="height: 3px; background: var(--color-line);">
+                            <div class="h-full rounded-full" style="width: 70%; background: var(--color-accent);"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer style="background: var(--color-bg-secondary); border-top: 1px solid var(--color-line-subtle); padding: var(--space-2xl) 0;">
+            <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
+                <p class="font-body text-sm" style="color: var(--color-text-tertiary);">&copy; 2026 夏云荻</p>
+                <div class="flex items-center gap-4">
+                    <a href="#" class="font-body text-sm whitespace-nowrap" style="color: var(--color-text-tertiary); transition: color var(--duration-fast) var(--ease-out-expo);">小红书</a>
+                    <a href="#" class="font-body text-sm whitespace-nowrap" style="color: var(--color-text-tertiary); transition: color var(--duration-fast) var(--ease-out-expo);">GitHub</a>
+                    <a href="contact.html" class="font-body text-sm whitespace-nowrap" style="color: var(--color-text-tertiary); transition: color var(--duration-fast) var(--ease-out-expo);">联系邮箱</a>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Custom Styles (body-level per free-explore rules) -->
+    <style>
+        /* Card hover accent border */
+        article[style*="--color-bg-tertiary"]:hover {
+            border-color: var(--color-accent) !important;
+        }
+        /* Nav link hover */
+        nav a[data-dom-id]:hover {
+            color: var(--color-accent) !important;
+        }
+        /* Footer link hover */
+        footer a:hover {
+            color: var(--color-accent) !important;
+        }
+        /* CTA button hover */
+        a[data-dom-id="cta-works"]:hover {
+            background: var(--color-accent-dim) !important;
+        }
+        /* Secondary button hover */
+        a[href="about.html"]:hover {
+            border-color: var(--color-accent) !important;
+            color: var(--color-accent) !important;
+        }
+        /* Grid background - reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                transition-duration: 0ms !important;
+            }
+        }
+    </style>
+
+    <script>lucide.createIcons();</script>
+</body>
+</html>
