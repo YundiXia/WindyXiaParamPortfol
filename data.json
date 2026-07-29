@@ -190,6 +190,33 @@
       "描述": "用 Grasshopper 生成 Minecraft 风格的体素世界",
       "封面图": "assets/covers/cover_15.webp",
       "小红书链接": ""
+    },
+    {
+      "id": 16,
+      "标题": "GH自动化算法架构+AI产出插件",
+      "分类": "Grasshopper 插件开发",
+      "标签": ["Grasshopper", "AI", "自动化"],
+      "描述": "结合 AI 产出的 Grasshopper 自动化算法架构插件，探索智能化的参数设计流程",
+      "封面图": "assets/covers/cover_18.webp",
+      "小红书链接": ""
+    },
+    {
+      "id": 17,
+      "标题": "Design in GH: 四方连续纹理小练习",
+      "分类": "参数化设计探索",
+      "标签": ["Grasshopper", "纹理"],
+      "描述": "四方连续纹理图案的参数化生成与排布练习",
+      "封面图": "assets/covers/cover_16.webp",
+      "小红书链接": ""
+    },
+    {
+      "id": 18,
+      "标题": "Design IN GH: Rectangle Series",
+      "分类": "参数化设计探索",
+      "标签": ["Grasshopper", "几何"],
+      "描述": "矩形系列的参数化图形设计，探索几何秩序与变化的关系",
+      "封面图": "assets/covers/cover_17.webp",
+      "小红书链接": ""
     }
   ]
 }
