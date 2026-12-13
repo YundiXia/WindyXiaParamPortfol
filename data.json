@@ -217,6 +217,78 @@
       "描述": "矩形系列的参数化图形设计，探索几何秩序与变化的关系",
       "封面图": "assets/covers/cover_17.webp",
       "小红书链接": ""
+    },
+    {
+      "id": 19,
+      "标题": "AI时代城市需要情绪的物质载体",
+      "分类": "建筑与场景",
+      "标签": ["Grasshopper", "城市", "影像装置"],
+      "描述": "用参数化影像装置讨论：AI 越发展，城市越需要能容纳情绪的巨构空间",
+      "封面图": "assets/covers/cover_19.webp",
+      "小红书链接": "https://www.xiaohongshu.com/explore/6b1cda43000000000901b5b9"
+    },
+    {
+      "id": 20,
+      "标题": "C# IN GH: DiamondOnSrf",
+      "分类": "C# in Grasshopper 编程",
+      "标签": ["C#", "曲面取点"],
+      "描述": "分模线与出模方向已知时，用精确取点解决转角造型形变过大的小插件",
+      "封面图": "assets/covers/cover_20.webp",
+      "小红书链接": "https://www.xiaohongshu.com/explore/6ae9f8340000000015007045"
+    },
+    {
+      "id": 21,
+      "标题": "Design IN GH: 荷气生财",
+      "分类": "参数化设计探索",
+      "标签": ["Grasshopper", "3D 打印"],
+      "描述": "参数化曲面做一款荷叶化缘钵，下班设计当天打印落地",
+      "封面图": "assets/covers/cover_21.webp",
+      "小红书链接": "https://www.xiaohongshu.com/explore/6ae20ab5000000003502190f"
+    },
+    {
+      "id": 22,
+      "标题": "我的第一个 3D 打印模型",
+      "分类": "参数化设计探索",
+      "标签": ["参数化建模", "3D 打印"],
+      "描述": "把两个参数化模型拼成一条小帆船，打印出第一个自己建的模型",
+      "封面图": "assets/covers/cover_22.webp",
+      "小红书链接": "https://www.xiaohongshu.com/explore/6ad4cd64000000001e025b8d"
+    },
+    {
+      "id": 23,
+      "标题": "C# IN GH: 暴力拟合多重曲面（形态提取）",
+      "分类": "C# in Grasshopper 编程",
+      "标签": ["C#", "形态提取"],
+      "描述": "用暴力拟合对多重曲面做形态提取，顺带记录 Box 与 BouncingBox 的区别",
+      "封面图": "assets/covers/cover_23.webp",
+      "小红书链接": "https://www.xiaohongshu.com/explore/6abe70b50000000012038cec"
+    },
+    {
+      "id": 24,
+      "标题": "Design in GH: 定义规则而非形态",
+      "分类": "参数化设计探索",
+      "标签": ["Grasshopper", "设计方法"],
+      "描述": "从功能、需求与限定条件中提取参数，用规则生成形态",
+      "封面图": "assets/covers/cover_24.webp",
+      "小红书链接": "https://www.xiaohongshu.com/explore/6aa4f667000000001103b738"
+    },
+    {
+      "id": 25,
+      "标题": "C# IN GH: 构筑物小练习",
+      "分类": "建筑与场景",
+      "标签": ["C#", "构筑物"],
+      "描述": "用 C# 编程完成艺术构筑物练习，探索结构形式与生成逻辑的关系",
+      "封面图": "assets/covers/cover_25.webp",
+      "小红书链接": "https://www.xiaohongshu.com/explore/6aa2d2b50000000012026a7c"
+    },
+    {
+      "id": 26,
+      "标题": "C# in GH: 维持单元比例均匀布点算法",
+      "分类": "C# in Grasshopper 编程",
+      "标签": ["C#", "算法"],
+      "描述": "循环算法实现单元比例一致的均匀布点，并用自定义仿射坐标系做空间映射",
+      "封面图": "assets/covers/cover_26.webp",
+      "小红书链接": "https://www.xiaohongshu.com/explore/6a9d0a150000000012034866"
     }
   ]
 }
